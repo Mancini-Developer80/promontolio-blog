@@ -49,11 +49,13 @@
                   <span class="pack-name"><%= bundle.name %></span>
                   <span class="pack-price"><%= bundle.price %></span>
                   <span class="pack-detail"><%= bundle.detail %></span>
+                  <span class="pack-detail"><%= bundle.extra %></span>
                 </label>
               </div>
               <% }); %>
             </div>
 
+            <p class="shipping-info"><%= shippingCountryNotice %></p>
             <button class="btn-main btn-add-cart"><%=product.addToCart || 'IN DEN WARENKORB' %></button>
 
             <div class="b2b-section scroll-fade-up">
@@ -100,7 +102,7 @@
           />
         </div>
         <div class="guide-content">
-          <span class="guide-badge"><%= guide.badge || '' %></span>
+          
           <h2><%= guide.title || '' %></h2>
           <p><%= guide.text || '' %></p>
           <form class="guide-form" action="/subscribe" method="POST">

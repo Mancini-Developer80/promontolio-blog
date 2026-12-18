@@ -5,11 +5,11 @@
     total: "Gesamtsumme:",
     checkout: "Zur Kasse",
     shippingPrefix: "Inkl. MwSt. zzgl.",
-    shippingLink: "Versandkosten",
+    shippingLink: "Versandkosten: 5,90 €",
+    termsLink: "AGB",
+    withdrawalLink: "Widerrufsbelehrung",
     remove: "Entfernen",
-    freeShippingTitle: "Gratis-Versand aktiviert!",
-    freeShippingText: "Ihr Vorratspack ist auf dem Weg nach Frankfurt.",
-    tipShipping: "Tipp: Mit dem 12er Paket sparen Sie die Versandkosten!",
+    shippingNotice: "Versandkosten: 5,90 € pro Bestellung.",
     loading: "Wird geladen...",
     checkoutError: "Es gab einen Fehler. Bitte versuchen Sie es später erneut.",
     bundle6Name: "Bio-Olivenöl (6er Paket)",
@@ -18,9 +18,9 @@
   it: {
     title: "Il tuo carrello", close: "Chiudi", empty: "Il tuo carrello è ancora vuoto.",
     total: "Totale:", checkout: "Vai al checkout", shippingPrefix: "IVA inclusa, escluse",
-    shippingLink: "spese di spedizione", remove: "Rimuovi",
-    freeShippingTitle: "Spedizione gratuita attiva!", freeShippingText: "Il tuo pacco scorta è in arrivo.",
-    tipShipping: "Consiglio: con il pacco da 12 risparmi le spese di spedizione!",
+    shippingLink: "spese di spedizione: 5,90 €", termsLink: "Condizioni generali (AGB)",
+    withdrawalLink: "Informativa sul recesso (Widerrufsbelehrung)", remove: "Rimuovi",
+    shippingNotice: "Spese di spedizione: 5,90 € per ordine.",
     loading: "Caricamento...", checkoutError: "Si è verificato un errore. Riprova più tardi.",
     bundle6Name: "Olio biologico (confezione da 6)",
     bundle12Name: "Olio biologico (confezione da 12)"
@@ -59,8 +59,16 @@
     <p class="shipping-info">
       <small
         ><%= cartCopy.shippingPrefix %>
-        <a href="/contact"><%= cartCopy.shippingLink %></a></small
+        <%= cartCopy.shippingLink %></small
       >
+    </p>
+    <p class="shipping-info"><small><%= shippingCountryNotice %></small></p>
+    <p class="cart-legal-links">
+      <small>
+        <a href="/agb"><%= cartCopy.termsLink %></a>
+        ·
+        <a href="/widerruf"><%= cartCopy.withdrawalLink %></a>
+      </small>
     </p>
   </div>
 </aside>

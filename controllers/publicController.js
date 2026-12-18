@@ -6,9 +6,11 @@ const {
   sendWelcomePDF,
   sendLeadConfirmation,
   sendLeadNotification,
+  sendGuideDownloadNotification,
   sendContactMessage,
 } = require("../services/emailService");
 const { getPageByRoute } = require("../config/i18n");
+const { getAllowedShippingCountries } = require("../config/shipping");
 
 function getContactInput(body = {}) {
   const { name, email, message, consent, website } = body;
@@ -47,8 +49,15 @@ const LEAD_SOURCES = {
   about_page_immersive: { view: "about", route: "/about" },
   product_quality_focus: { view: "product", route: "/product" },
 };
-const GUIDE_FILE_NAME = "Giuseppe_Mancini_AI_Solution_Architect_2026.pdf";
+const GUIDE_FILE_NAMES = {
+  it: "promontolio-guida-olio-evo-gargano-it.pdf",
+  de: "promontolio-olivenoel-guide-gargano-de.pdf",
+};
 const LEAD_TOKEN_TTL_MS = 24 * 60 * 60 * 1000;
+
+function getGuideFileName(locale) {
+  return GUIDE_FILE_NAMES[locale] || GUIDE_FILE_NAMES.de;
+}
 
 function hashToken(token) {
   return crypto.createHash("sha256").update(token).digest("hex");
@@ -90,6 +99,7 @@ const PRODUCTS = {
     bundleIndex: 1,
   },
 };
+const MAX_DATABASE_INT = 2_147_483_647;
 
 function getPublicBaseUrl(req) {
   const configuredUrl = process.env.APP_URL?.trim();
@@ -138,11 +148,7 @@ function renderPage(req, res, view, routePath, fallback = {}) {
 }
 
 function respondToContactRequest(req, res, status, response) {
-  if (
-    typeof req.is !== "function" ||
-    req.is("application/json") ||
-    req.xhr
-  ) {
+  if (typeof req.is !== "function" || req.is("application/json") || req.xhr) {
     return res.status(status).json(response);
   }
 
@@ -175,7 +181,9 @@ module.exports = {
   },
 
   getImpressum: (req, res) => {
-    renderPage(req, res, "impressum", "/impressum", { bodyClass: "legal-view" });
+    renderPage(req, res, "impressum", "/impressum", {
+      bodyClass: "legal-view",
+    });
   },
 
   getDatenschutz: (req, res) => {
@@ -188,6 +196,14 @@ module.exports = {
     renderPage(req, res, "landingPage", "/olivenoel-guide", {
       bodyClass: "lp-guide",
     });
+  },
+
+  getAgb: (req, res) => {
+    renderPage(req, res, "agb", "/agb", { bodyClass: "legal-view" });
+  },
+
+  getWiderruf: (req, res) => {
+    renderPage(req, res, "widerruf", "/widerruf", { bodyClass: "legal-view" });
   },
 
   // --- FORM HANDLERS ---
@@ -254,18 +270,22 @@ module.exports = {
   },
 
   // --- NEWSLETTER & LEAD CAPTURE ---
-  postSubscribe: async (req, res) => {
+  postSubscribe: async (req, res, dependencies = {}) => {
     let lead;
     try {
-      const sourceConfig =
-        LEAD_SOURCES[req.body?.source] || { view: "index", route: "/" };
+      const prismaClient = dependencies.prismaClient || prisma;
+      const sendConfirmation =
+        dependencies.sendLeadConfirmation || sendLeadConfirmation;
+      const sourceConfig = LEAD_SOURCES[req.body?.source] || {
+        view: "index",
+        route: "/",
+      };
       const page = sourceConfig
         ? getPage(req, sourceConfig.route)
         : getPage(req, "/olivenoel-guide");
       const pageCopy = page.content || {};
       const thanksPage = getPage(req, "/thanks");
-      const messages =
-        pageCopy.messages || thanksPage.content?.messages || {};
+      const messages = pageCopy.messages || thanksPage.content?.messages || {};
 
       const input = getLeadInput(req.body);
       if (!input) {
@@ -282,7 +302,7 @@ module.exports = {
       const confirmationToken = createToken();
       const unsubscribeToken = createToken();
       const now = new Date();
-      lead = await prisma.lead.upsert({
+      lead = await prismaClient.lead.upsert({
         where: { email: input.email },
         update: {
           status: "PENDING",
@@ -310,37 +330,68 @@ module.exports = {
       });
 
       const confirmationUrl = `${getPublicBaseUrl(req)}/subscribe/confirm/${confirmationToken}`;
-      await sendLeadConfirmation(input.email, confirmationUrl, locale);
-      await prisma.lead.update({
-        where: { id: lead.id },
-        data: {
-          lastEmailSentAt: new Date(),
-          emailSendAttempts: { increment: 1 },
-          emailLastError: null,
-        },
-      });
+      const downloadPath = `/download/${getGuideFileName(locale)}`;
+      let confirmationMessage = messages.confirmationSent;
+      let confirmationError;
+      try {
+        await sendConfirmation(input.email, confirmationUrl, locale);
+      } catch (error) {
+        confirmationError = error;
+        console.error("Errore nell'invio della conferma guida:", error);
+        confirmationMessage =
+          messages.confirmationEmailFailed || messages.confirmationSent;
+      }
 
-      return renderThanks(req, res, 200, messages.confirmationSent);
+      try {
+        await prismaClient.lead.update({
+          where: { id: lead.id },
+          data: {
+            ...(!confirmationError && { lastEmailSentAt: new Date() }),
+            emailSendAttempts: { increment: 1 },
+            emailLastError: confirmationError
+              ? String(
+                  confirmationError.message || confirmationError,
+                ).slice(0, 500)
+              : null,
+          },
+        });
+      } catch (updateError) {
+        console.error(
+          "Errore aggiornando lo stato email del lead:",
+          updateError,
+        );
+      }
+
+      return renderThanks(req, res, 200, confirmationMessage, downloadPath);
     } catch (error) {
       console.error("Errore nella richiesta guida:", error);
       if (lead) {
-        await prisma.lead.update({
-          where: { id: lead.id },
-          data: {
-            emailSendAttempts: { increment: 1 },
-            emailLastError: String(error.message || error).slice(0, 500),
-          },
-        }).catch((updateError) => {
-          console.error("Errore aggiornando lo stato email del lead:", updateError);
-        });
+        await (dependencies.prismaClient || prisma).lead
+          .update({
+            where: { id: lead.id },
+            data: {
+              emailSendAttempts: { increment: 1 },
+              emailLastError: String(error.message || error).slice(0, 500),
+            },
+          })
+          .catch((updateError) => {
+            console.error(
+              "Errore aggiornando lo stato email del lead:",
+              updateError,
+            );
+          });
       }
       res.status(500).redirect("/olivenoel-guide?subscribe=error");
     }
   },
 
-  confirmSubscription: async (req, res) => {
+  confirmSubscription: async (req, res, dependencies = {}) => {
     try {
-      const lead = await prisma.lead.findUnique({
+      const prismaClient = dependencies.prismaClient || prisma;
+      const sendGuide = dependencies.sendWelcomePDF || sendWelcomePDF;
+      const sendNotification =
+        dependencies.sendLeadNotification || sendLeadNotification;
+      const lead = await prismaClient.lead.findUnique({
         where: { confirmationTokenHash: hashToken(req.params.token || "") },
       });
       const messages = getPage(req, "/thanks").content?.messages || {};
@@ -353,16 +404,23 @@ module.exports = {
         return renderThanks(req, res, 400, messages.confirmationExpired);
       }
 
-      const pdfPath = path.join(__dirname, "../public/download/", GUIDE_FILE_NAME);
+      const pdfPath = path.join(
+        __dirname,
+        "../public/download/",
+        getGuideFileName(lead.locale),
+      );
       const unsubscribeToken = createToken();
-      await sendWelcomePDF(
+      const downloadPath = `/download/${getGuideFileName(lead.locale)}`;
+      const downloadUrl = `${getPublicBaseUrl(req)}${downloadPath}`;
+      await sendGuide(
         lead.email,
         pdfPath,
         lead.locale,
         `${getPublicBaseUrl(req)}/subscribe/unsubscribe/${unsubscribeToken}`,
+        downloadUrl,
       );
       const confirmedAt = new Date();
-      await prisma.lead.update({
+      await prismaClient.lead.update({
         where: { id: lead.id },
         data: {
           status: "CONFIRMED",
@@ -375,15 +433,17 @@ module.exports = {
           emailLastError: null,
         },
       });
-      await sendLeadNotification(lead.email, lead.source, lead.locale).catch((error) => {
-        console.error("Errore nella notifica interna del lead:", error);
-      });
+      await sendNotification(lead.email, lead.source, lead.locale).catch(
+        (error) => {
+          console.error("Errore nella notifica interna del lead:", error);
+        },
+      );
       return renderThanks(
         req,
         res,
         200,
         messages.confirmed,
-        `/download/${GUIDE_FILE_NAME}`,
+        downloadPath,
       );
     } catch (error) {
       console.error("Errore nella conferma della guida:", error);
@@ -424,6 +484,47 @@ module.exports = {
         getPage(req, "/thanks").content?.messages?.deliveryError,
       );
     }
+  },
+
+  downloadGuide: (req, res, next, dependencies = {}) => {
+    const locale = Object.entries(GUIDE_FILE_NAMES).find(
+      ([, fileName]) => fileName === req.params.fileName,
+    )?.[0];
+    if (!locale) {
+      return next();
+    }
+
+    const pdfPath = path.join(
+      __dirname,
+      "../public/download/",
+      req.params.fileName,
+    );
+    if (req.method === "HEAD") {
+      return res.sendFile(pdfPath);
+    }
+
+    const notifyDownload =
+      dependencies.sendGuideDownloadNotification ||
+      sendGuideDownloadNotification;
+    return res.download(pdfPath, req.params.fileName, (error) => {
+      if (error) {
+        console.error("Errore nel download della guida:", error);
+        if (!res.headersSent) {
+          return next(error);
+        }
+        return;
+      }
+      if (res.statusCode !== 200) {
+        return;
+      }
+
+      notifyDownload(req.params.fileName, locale).catch((notificationError) => {
+        console.error(
+          "Errore nella notifica interna del download:",
+          notificationError,
+        );
+      });
+    });
   },
 
   // --- BLOG ENGINE ---
@@ -479,60 +580,170 @@ module.exports = {
   },
 
   // --- STRIPE CHECKOUT ---
-  createCheckoutSession: async (req, res) => {
+  createCheckoutSession: async (req, res, dependencies = {}) => {
+    let order;
     try {
-      const { items } = req.body;
+      const prismaClient = dependencies?.prismaClient || prisma;
+      const items = req.body?.items;
       if (!Array.isArray(items) || items.length === 0) {
         return res.status(400).json({ error: "Il carrello è vuoto." });
       }
 
-      if (!process.env.STRIPE_SECRET_KEY) {
-        console.error("STRIPE_SECRET_KEY non configurata.");
-        return res
-          .status(503)
-          .json({ error: "Il pagamento non è configurato." });
-      }
-
-      const stripeInstance = require("stripe")(process.env.STRIPE_SECRET_KEY);
       const productPage = getPage(req, "/product");
       const productCopy = productPage.content || {};
       const product = productCopy.product || {};
       const bundles = productCopy.bundles || [];
 
-      const line_items = items.map((item) => {
-        const storeItem = PRODUCTS[item.id];
-        if (!storeItem) throw new Error(`Prodotto non valido: ${item.id}`);
-        if (!Number.isInteger(item.quantity) || item.quantity < 1) {
-          throw new Error(`Quantità non valida per il prodotto: ${item.id}`);
+      const checkoutItems = [];
+      for (const item of items) {
+        const storeItem =
+          item && typeof item.id === "string" ? PRODUCTS[item.id] : null;
+        if (!storeItem) {
+          return res.status(400).json({ error: "Prodotto non valido." });
         }
+        if (
+          !Number.isSafeInteger(item.quantity) ||
+          item.quantity < 1 ||
+          item.quantity > MAX_DATABASE_INT
+        ) {
+          return res.status(400).json({ error: "Quantità non valida." });
+        }
+
         const bundle = bundles[storeItem.bundleIndex];
         if (!product.title || !bundle?.name) {
-          throw new Error("Localized product data is incomplete");
+          throw new Error("Localized product data is incomplete.");
         }
-        return {
+
+        const lineTotal = storeItem.amount * item.quantity;
+        if (
+          !Number.isSafeInteger(lineTotal) ||
+          lineTotal > MAX_DATABASE_INT
+        ) {
+          return res.status(400).json({ error: "Quantità non valida." });
+        }
+
+        checkoutItems.push({
+          productId: item.id,
+          productName: `${product.title} - ${bundle.name}`,
+          unitAmount: storeItem.amount,
+          quantity: item.quantity,
+          lineTotal,
           price_data: {
             currency: "eur",
             product_data: { name: `${product.title} - ${bundle.name}` },
             unit_amount: storeItem.amount,
           },
           quantity: item.quantity,
-        };
+        });
+      }
+
+      const subtotalAmount = checkoutItems.reduce(
+        (sum, item) => sum + item.lineTotal,
+        0,
+      );
+      const shippingAmount = 590;
+      const totalAmount = subtotalAmount + shippingAmount;
+      if (
+        !Number.isSafeInteger(totalAmount) ||
+        totalAmount > MAX_DATABASE_INT
+      ) {
+        return res
+          .status(400)
+          .json({ error: "Importo dell'ordine non valido." });
+      }
+
+      const stripeSecretKey =
+        dependencies?.stripeSecretKey || process.env.STRIPE_SECRET_KEY;
+      if (!stripeSecretKey) {
+        console.error("STRIPE_SECRET_KEY non configurata.");
+        return res
+          .status(503)
+          .json({ error: "Il pagamento non è configurato." });
+      }
+
+      const stripeFactory = dependencies?.stripeFactory || require("stripe");
+      const stripeInstance = stripeFactory(stripeSecretKey);
+
+      order = await prismaClient.order.create({
+        data: {
+          subtotalAmount,
+          shippingAmount,
+          totalAmount,
+          locale: req.res?.locals?.locale === "it" ? "it" : "de",
+          items: {
+            create: checkoutItems.map(
+              ({ productId, productName, unitAmount, quantity, lineTotal }) => ({
+                productId,
+                productName,
+                unitAmount,
+                quantity,
+                lineTotal,
+              }),
+            ),
+          },
+        },
+        select: { id: true },
       });
 
-      const session = await stripeInstance.checkout.sessions.create({
-        payment_method_types: ["card"],
-        line_items,
-        mode: "payment",
-        success_url: `${getPublicBaseUrl(req)}/success?session_id={CHECKOUT_SESSION_ID}`,
-        cancel_url: `${getPublicBaseUrl(req)}/product`,
-        shipping_address_collection: {
-          allowed_countries: ["DE", "IT", "AT", "CH"],
-        },
+      let session;
+      try {
+        session = await stripeInstance.checkout.sessions.create({
+          payment_method_types: ["card"],
+          line_items: checkoutItems.map(
+            ({ price_data, quantity }) => ({ price_data, quantity }),
+          ),
+          mode: "payment",
+          client_reference_id: order.id,
+          metadata: { orderId: order.id },
+          success_url: `${getPublicBaseUrl(req)}/success?session_id={CHECKOUT_SESSION_ID}`,
+          cancel_url: `${getPublicBaseUrl(req)}/product`,
+          shipping_address_collection: {
+            allowed_countries: getAllowedShippingCountries(),
+          },
+          shipping_options: [
+            {
+              shipping_rate_data: {
+                type: "fixed_amount",
+                fixed_amount: {
+                  amount: shippingAmount,
+                  currency: "eur",
+                },
+                display_name: "Standardversand",
+                delivery_estimate: {
+                  minimum: { unit: "business_day", value: 2 },
+                  maximum: { unit: "business_day", value: 5 },
+                },
+              },
+            },
+          ],
+        });
+      } catch (error) {
+        await prismaClient.order.update({
+          where: { id: order.id },
+          data: { status: "CHECKOUT_FAILED" },
+        });
+        throw error;
+      }
+
+      if (typeof session.url !== "string") {
+        await prismaClient.order.update({
+          where: { id: order.id },
+          data: { status: "CHECKOUT_FAILED" },
+        });
+        throw new Error("Stripe did not return a Checkout URL.");
+      }
+
+      await prismaClient.order.update({
+        where: { id: order.id },
+        data: { stripeCheckoutSessionId: session.id },
       });
 
       res.json({ url: session.url });
     } catch (error) {
-      res.status(500).json({ error: error.message });
+      console.error("Errore nella creazione del checkout Stripe:", error);
+      res
+        .status(500)
+        .json({ error: "Impossibile avviare il pagamento. Riprova." });
     }
   },
 
@@ -549,12 +760,20 @@ module.exports = {
       const session =
         await stripeInstance.checkout.sessions.retrieve(sessionId);
       const customerDetails = session.customer_details || {};
+      const order = await prisma.order.findUnique({
+        where: { stripeCheckoutSessionId: session.id },
+      });
 
       if (
+        !order ||
         session.payment_status !== "paid" ||
-        !Number.isFinite(session.amount_total)
+        !Number.isFinite(session.amount_total) ||
+        session.amount_total !== order.totalAmount ||
+        session.currency !== order.currency
       ) {
-        throw new Error("Sessione Stripe non pagata o priva di importo.");
+        throw new Error(
+          "Sessione Stripe non pagata o non associata all'ordine.",
+        );
       }
 
       const page = getPage(req, "/success");
@@ -566,6 +785,7 @@ module.exports = {
         orderId: session.id.slice(-10).toUpperCase(),
         customerEmail: customerDetails.email || "",
         pageCopy: page.content || {},
+        guideDownloadUrl: `/download/${getGuideFileName(order.locale)}`,
       });
     } catch (error) {
       res.redirect("/");

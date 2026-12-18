@@ -14,6 +14,9 @@ RUN npx prisma generate
 # Copy the rest of the application source code
 COPY . .
 
+# Compile Sass assets before removing development dependencies
+RUN npm run build:sass
+
 # Remove development dependencies to keep the image lightweight
 RUN npm prune --omit=dev
 

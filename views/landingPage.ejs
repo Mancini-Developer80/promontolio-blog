@@ -9,6 +9,9 @@
     <% const benefits = copy.benefits || []; %>
     <% const form = copy.form || {}; %>
     <% const trust = copy.trust || []; %>
+    <% const guidePreview = locale === 'it'
+      ? { src: '/image/AnteprimaGuida_IT.png', alt: 'Anteprima della guida Promontolio in italiano' }
+      : { src: '/image/AnteprimaGuida_DE.png', alt: 'Vorschau des Promontolio-Guides auf Deutsch' }; %>
     <%- include('./partials/general/navbar.ejs') %>
 
     <main class="lp-guide">
@@ -16,8 +19,8 @@
         <div class="lp-guide__visual">
           <div class="lp-guide__img-container">
             <img
-              src="/image/promontolio-olive-oil-bottles.webp"
-              alt="Promontolio Olivenöl Guide"
+              src="<%= guidePreview.src %>"
+              alt="<%= guidePreview.alt %>"
               class="lp-guide__img"
             />
           </div>
@@ -58,7 +61,13 @@
             </div>
 
             <div class="consent-wrapper">
-              <input type="checkbox" name="consent" id="consent" required />
+              <input
+                type="checkbox"
+                name="consent"
+                id="consent"
+                value="true"
+                required
+              />
               <label for="consent">
                 <%= form.consentText || '' %> <a href="/datenschutz" target="_blank"><%= form.privacyLinkText || 'Datenschutz' %></a>.
               </label>

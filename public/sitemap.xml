@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset
+  xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+  xmlns:xhtml="http://www.w3.org/1999/xhtml"
+>
+  <url>
+    <loc>https://promontolio.com/?lang=de</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://promontolio.com/?lang=de" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://promontolio.com/?lang=it" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://promontolio.com/?lang=de" />
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://promontolio.com/?lang=it</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://promontolio.com/?lang=de" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://promontolio.com/?lang=it" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://promontolio.com/?lang=de" />
+    <priority>1.0</priority>
+  </url>
+
+  <url>
+    <loc>https://promontolio.com/olivenoel-guide?lang=de</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://promontolio.com/olivenoel-guide?lang=de" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://promontolio.com/olivenoel-guide?lang=it" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://promontolio.com/olivenoel-guide?lang=de" />
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://promontolio.com/olivenoel-guide?lang=it</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://promontolio.com/olivenoel-guide?lang=de" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://promontolio.com/olivenoel-guide?lang=it" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://promontolio.com/olivenoel-guide?lang=de" />
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://promontolio.com/about?lang=de</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://promontolio.com/about?lang=de" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://promontolio.com/about?lang=it" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://promontolio.com/about?lang=de" />
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://promontolio.com/about?lang=it</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://promontolio.com/about?lang=de" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://promontolio.com/about?lang=it" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://promontolio.com/about?lang=de" />
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://promontolio.com/product?lang=de</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://promontolio.com/product?lang=de" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://promontolio.com/product?lang=it" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://promontolio.com/product?lang=de" />
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://promontolio.com/product?lang=it</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://promontolio.com/product?lang=de" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://promontolio.com/product?lang=it" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://promontolio.com/product?lang=de" />
+    <priority>0.9</priority>
+  </url>
+
+  <url>
+    <loc>https://promontolio.com/blog?lang=de</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://promontolio.com/blog?lang=de" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://promontolio.com/blog?lang=it" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://promontolio.com/blog?lang=de" />
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://promontolio.com/blog?lang=it</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://promontolio.com/blog?lang=de" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://promontolio.com/blog?lang=it" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://promontolio.com/blog?lang=de" />
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://promontolio.com/contact?lang=de</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://promontolio.com/contact?lang=de" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://promontolio.com/contact?lang=it" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://promontolio.com/contact?lang=de" />
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://promontolio.com/contact?lang=it</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://promontolio.com/contact?lang=de" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://promontolio.com/contact?lang=it" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://promontolio.com/contact?lang=de" />
+    <priority>0.5</priority>
+  </url>
+
+  <url>
+    <loc>https://promontolio.com/impressum?lang=de</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://promontolio.com/impressum?lang=de" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://promontolio.com/impressum?lang=it" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://promontolio.com/impressum?lang=de" />
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://promontolio.com/impressum?lang=it</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://promontolio.com/impressum?lang=de" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://promontolio.com/impressum?lang=it" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://promontolio.com/impressum?lang=de" />
+    <priority>0.3</priority>
+  </url>
+
+  <url>
+    <loc>https://promontolio.com/datenschutz?lang=de</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://promontolio.com/datenschutz?lang=de" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://promontolio.com/datenschutz?lang=it" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://promontolio.com/datenschutz?lang=de" />
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://promontolio.com/datenschutz?lang=it</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://promontolio.com/datenschutz?lang=de" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://promontolio.com/datenschutz?lang=it" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://promontolio.com/datenschutz?lang=de" />
+    <priority>0.3</priority>
+  </url>
+
+  <url>
+    <loc>https://promontolio.com/agb?lang=de</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://promontolio.com/agb?lang=de" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://promontolio.com/agb?lang=it" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://promontolio.com/agb?lang=de" />
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://promontolio.com/agb?lang=it</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://promontolio.com/agb?lang=de" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://promontolio.com/agb?lang=it" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://promontolio.com/agb?lang=de" />
+    <priority>0.3</priority>
+  </url>
+
+  <url>
+    <loc>https://promontolio.com/widerruf?lang=de</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://promontolio.com/widerruf?lang=de" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://promontolio.com/widerruf?lang=it" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://promontolio.com/widerruf?lang=de" />
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://promontolio.com/widerruf?lang=it</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://promontolio.com/widerruf?lang=de" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://promontolio.com/widerruf?lang=it" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://promontolio.com/widerruf?lang=de" />
+    <priority>0.3</priority>
+  </url>
+</urlset>

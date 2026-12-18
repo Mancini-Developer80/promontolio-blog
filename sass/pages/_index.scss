@@ -186,13 +186,13 @@
       box-shadow: none;
     }
     &--terroir {
-      background-image: url("../image/organic-olive-harvest-extra-virgin-oil.webp");
+      background-image: url("../image/Ulivo_mare_leszek_kruk.webp");
     }
     &--benefits {
       background-image: url("../image/OliveInMano.webp");
     }
     &--harvest {
-      background-image: url("../image/ScoglieraGargano.webp");
+      background-image: url("../image/stone-olive-press-in-olive-grove.webp");
     }
   }
 
@@ -324,14 +324,14 @@
 
   // Varianti Background
   &.impact--quality {
-    background-image: url("../image/ScoglieraGargano.webp");
+    background-image: url("../image/rustic-stone-mills-in-olive-grove.webp");
   }
   &.impact--sustainability {
     background-image: url("../image/organic-olive-harvest-extra-virgin-oil.webp");
   }
 
   &.impact--guide {
-    background-image: url("../image/puntaRossaUliveti.webp");
+    background-image: url("../image/Sentiero_di_Ulivi.webp");
     &::before {
       background: rgba($black, 0.5);
     }

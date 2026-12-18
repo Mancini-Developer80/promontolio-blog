@@ -213,7 +213,7 @@
           {
             "name": "Confezione da 12",
             "price": "192,00 €",
-            "detail": "Spedizione gratuita 🚀",
+            "detail": "5,90 € di spese di spedizione",
             "badge": "Il più venduto"
           }
         ],
@@ -288,44 +288,217 @@
       "title": "Informativa sulla Privacy | Promontolio",
       "content": {
         "title": "Informativa sulla Privacy",
+        "lastUpdated": "Ultimo aggiornamento: Novembre 2026",
         "sections": [
           {
-            "title": "1. Protezione dei dati in sintesi",
+            "title": "1. Protezione dei dati in sintesi e Titolare",
             "subsections": [
               {
                 "title": "Indicazioni generali",
-                "text": "Le seguenti note forniscono una panoramica semplice di ciò che accade ai vostri dati personali quando visitate questo sito web. Per dati personali si intende qualsiasi dato con cui possiate essere identificati personalmente."
-              }
-            ]
-          },
-          {
-            "title": "2. Raccolta dei dati su questo sito web",
-            "subsections": [
-              {
-                "title": "Chi è responsabile della raccolta dei dati su questo sito web?",
-                "text": "Il trattamento dei dati su questo sito web viene effettuato dal gestore del sito. I suoi contatti possono essere consultati nell'Impressum di questo sito."
+                "text": "Le seguenti note forniscono una panoramica semplice e chiara di ciò che accade ai vostri dati personali quando visitate questo sito web (promontolio.com). Per dati personali si intende qualsiasi dato con cui possiate essere identificati personalmente."
               },
               {
-                "title": "Come raccogliamo i vostri dati?",
-                "text": "I vostri dati vengono raccolti, da un lato, nel momento in cui ci venite comunicati. Può trattarsi, ad esempio, di dati inseriti in un modulo di contatto o forniti per la richiesta della guida in formato PDF."
+                "title": "Titolare del trattamento dei dati",
+                "text": "Il trattamento dei dati su questo sito web viene effettuato dal gestore del sito: Giuseppe Mancini, Södeler Weg 15, 61231 Bad Nauheim, Germania. E-mail: info@promontolio.com."
               }
             ]
           },
           {
-            "title": "3. Lead Generation, modulo di contatto e guida PDF",
-            "paragraphs": [
-              "Modulo di contatto: Se ci inviate richieste tramite il modulo di contatto, i vostri dati inseriti nel modulo, compresi i recapiti ivi indicati, saranno salvati da noi allo scopo di elaborare la richiesta e in caso di domande successive (base giuridica: art. 6, par. 1, lett. b del GDPR).",
-              "Guida PDF e Newsletter: Se desiderate ricevere la guida in formato PDF offerta sul sito web, abbiamo bisogno del vostro indirizzo e-mail. Utilizziamo la cosiddetta procedura di Double Opt-In per garantire che voi siate effettivamente i titolari dell'indirizzo e-mail specificato.",
-              "Conservazione nel database: I vostri dati vengono memorizzati in sicurezza tramite il nostro sistema di database (gestito con Prisma ORM) fino a quando non revocate il vostro consenso alla memorizzazione o viene meno lo scopo della conservazione dei dati.",
-              "Base giuridica: Il trattamento dell'indirizzo e-mail per la guida PDF avviene sulla base del vostro consenso (art. 6, par. 1, lett. a del GDPR)."
+            "title": "2. Hosting, sicurezza e infrastruttura tecnica",
+            "subsections": [
+              {
+                "title": "File di log del server",
+                "text": "Il provider delle pagine raccoglie e memorizza automaticamente informazioni nei cosiddetti file di log del server, che il vostro browser ci trasmette automaticamente (indirizzo IP anonimizzato, tipo e versione del browser, sistema operativo utilizzato, URL di riferimento, nome host del computer che accede e ora della richiesta). Questi dati non vengono uniti ad altre fonti di dati. La base giuridica è l'art. 6, par. 1, lett. f del GDPR."
+              },
+              {
+                "title": "Hosting e database (Google Cloud & Supabase)",
+                "text": "Ospitiamo la nostra applicazione web su Google Cloud Platform (Cloud Run), fornita da Google Ireland Limited, Gordon House, Barrow Street, Dublino 4, Irlanda. Per il database utilizziamo Supabase (Supabase Inc., 970 Toa Payoh North #07-04, Singapore 318992), con istanza ospitata su server situati nell'Unione Europea. Con entrambi i fornitori sono in vigore accordi per il trattamento dei dati (Data Processing Addendum / SCC) conformi al GDPR. Base giuridica: art. 6, par. 1, lett. f del GDPR."
+              },
+              {
+                "title": "Cloudflare (CDN e Sicurezza)",
+                "text": "Utilizziamo i servizi di Cloudflare Inc., 101 Townsend St., San Francisco, CA 94107, USA, per ottimizzare i tempi di caricamento e proteggere il sito da attacchi informatici. Cloudflare agisce come proxy inverso e analizza il traffico di rete (incluso l'indirizzo IP). Il trattamento si basa sul nostro legittimo interesse a una fornitura sicura ed efficiente del sito (art. 6, par. 1, lett. f del GDPR). Cloudflare aderisce all'EU-US Data Privacy Framework."
+              }
             ]
           },
           {
-            "title": "4. I vostri diritti (informazione, cancellazione e revoca)",
+            "title": "3. Cookie e Gestione del Consenso",
             "paragraphs": [
-              "Avete il diritto in qualsiasi momento, nell'ambito delle disposizioni di legge vigenti, di ottenere gratuitamente informazioni sui vostri dati personali memorizzati, sulla loro origine ed ei destinatari e sullo scopo del trattamento dei dati e, se del caso, il diritto alla rettifica o alla cancellazione di tali dati.",
+              "Il nostro sito web utilizza i cosiddetti cookie. I cookie tecnicamente necessari (ad esempio per il funzionamento del carrello e la memorizzazione della lingua selezionata) vengono salvati ai sensi dell'art. 6, par. 1, lett. f del GDPR e del § 25, par. 2, n. 2 del TDDDG (legge tedesca sulla protezione dei dati nelle telecomunicazioni e nei servizi digitali).",
+              "Tutti gli altri cookie (in particolare quelli analitici) vengono memorizzati esclusivamente previo vostro esplicito consenso tramite il nostro banner dei cookie (art. 6, par. 1, lett. a del GDPR e § 25, par. 1 del TDDDG). Potete revocare o modificare il vostro consenso in qualsiasi momento tramite le impostazioni dei cookie nel footer del sito."
+            ]
+          },
+          {
+            "title": "4. Analisi web: Google Analytics 4",
+            "paragraphs": [
+              "Questo sito web utilizza Google Analytics 4, un servizio di analisi web fornito da Google Ireland Limited, Gordon House, Barrow Street, Dublino 4, Irlanda (Google). Google Analytics utilizza cookie e tecnologie simili che consentono di analizzare l'utilizzo del sito web da parte vostra. In Google Analytics 4 l'anonimizzazione degli indirizzi IP è attivata per impostazione predefinita.",
+              "L'utilizzo di Google Analytics avviene esclusivamente sulla base del vostro preventivo consenso esplicito (art. 6, par. 1, lett. a del GDPR e § 25, par. 1 del TDDDG). Potete revocare il consenso in qualsiasi momento con effetto per il futuro tramite le impostazioni dei cookie. Google LLC è certificata ai sensi dell'EU-US Data Privacy Framework."
+            ]
+          },
+          {
+            "title": "5. Acquisti nello Shop Online e Pagamenti (Stripe)",
+            "subsections": [
+              {
+                "title": "Esecuzione del contratto e spedizione",
+                "text": "Raccogliamo, elaboriamo e utilizziamo i dati personali (nome, indirizzo di fatturazione e di spedizione, indirizzo e-mail, dettagli dell'ordine) esclusivamente nella misura necessaria per l'instaurazione, l'esecuzione o la modifica del rapporto contrattuale e per la consegna della merce ordinata (art. 6, par. 1, lett. b del GDPR). I dati dell'indirizzo vengono trasmessi all'azienda di spedizione incaricata della consegna nella misura necessaria. I dati relativi alle fatture e alle transazioni vengono conservati per adempiere agli obblighi fiscali e commerciali previsti dalla legge tedesca (art. 6, par. 1, lett. c del GDPR)."
+              },
+              {
+                "title": "Elaborazione dei pagamenti tramite Stripe",
+                "text": "Per l'elaborazione dei pagamenti utilizziamo il fornitore di servizi di pagamento Stripe Payments Europe, Ltd., 1 Grand Canal Street Lower, Grand Canal Dock, Dublino, Irlanda (Stripe). I dati di pagamento da voi inseriti vengono trasmessi direttamente a Stripe in forma crittografata per l'esecuzione del pagamento (art. 6, par. 1, lett. b del GDPR) e per la prevenzione delle frodi (art. 6, par. 1, lett. f del GDPR). Stripe può trasferire dati alla società madre Stripe, Inc. negli Stati Uniti; tale trasferimento è coperto dall'EU-US Data Privacy Framework. Ulteriori informazioni sono disponibili nell'informativa sulla privacy di Stripe: https://stripe.com/it/privacy."
+              }
+            ]
+          },
+          {
+            "title": "6. Lead Generation, modulo di contatto e guida PDF",
+            "paragraphs": [
+              "Modulo di contatto ed e-mail: Se ci inviate richieste tramite il modulo di contatto o via e-mail, i vostri dati inseriti nel modulo, compresi i recapiti ivi indicati, saranno salvati da noi allo scopo di elaborare la richiesta e in caso di domande successive (base giuridica: art. 6, par. 1, lett. b o lett. f del GDPR). Per la gestione delle e-mail utilizziamo Zoho Mail (Zoho Corporation B.V., Beneluxlaan 4B, 3527 HT Utrecht, Paesi Bassi, con server nell'UE).",
+              "Guida PDF e Newsletter (Double Opt-In): Se desiderate ricevere la guida in formato PDF offerta sul sito web, abbiamo bisogno del vostro indirizzo e-mail. Utilizziamo la cosiddetta procedura di Double Opt-In per garantire che voi siate effettivamente i titolari dell'indirizzo e-mail specificato.",
+              "Conservazione nel database: I vostri dati vengono memorizzati in sicurezza nel nostro database PostgreSQL ospitato su Supabase (gestito tramite Prisma ORM) fino a quando non revocate il vostro consenso alla memorizzazione o viene meno lo scopo della conservazione dei dati.",
+              "Base giuridica: Il trattamento dell'indirizzo e-mail per la guida PDF e la newsletter avviene sulla base del vostro consenso (art. 6, par. 1, lett. a del GDPR), revocabile in qualsiasi momento."
+            ]
+          },
+          {
+            "title": "7. I vostri diritti e diritto di reclamo",
+            "paragraphs": [
+              "Avete il diritto in qualsiasi momento, nell'ambito delle disposizioni di legge vigenti, di ottenere gratuitamente informazioni sui vostri dati personali memorizzati, sulla loro origine, sui destinatari e sullo scopo del trattamento (art. 15 GDPR), nonché il diritto alla rettifica (art. 16 GDPR), alla cancellazione (art. 17 GDPR), alla limitazione del trattamento (art. 18 GDPR) e alla portabilità dei dati (art. 20 GDPR).",
               "Potete revocare in qualsiasi momento un consenso già concesso con effetto per il futuro.",
-              "Per questo motivo, nonché per ulteriori domande in merito ai dati personali, potete contattarci in qualsiasi momento all'indirizzo indicato nell'Impressum."
+              "Avete inoltre il diritto di proporre reclamo a un'autorità di controllo della protezione dei dati (art. 77 GDPR). L'autorità competente per la nostra sede è: Der Hessische Beauftragte für Datenschutz und Informationsfreiheit, Postfach 3163, 65021 Wiesbaden, Germania."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "route": "/agb",
+      "file": "views/agb.ejs",
+      "title": "Condizioni Generali (AGB) | Promontolio",
+      "content": {
+        "title": "Condizioni Generali di Vendita (AGB)",
+        "lastUpdated": "Ultimo aggiornamento: Novembre 2026",
+        "sections": [
+          {
+            "title": "1. Ambito di applicazione e fornitore",
+            "paragraphs": [
+              "Le presenti Condizioni Generali di Vendita (di seguito „AGB“) si applicano a tutti gli ordini effettuati tramite lo shop online su promontolio.com da consumatori (§ 13 BGB) e professionisti/imprenditori (§ 14 BGB).",
+              "Il fornitore e controparte contrattuale è: Giuseppe Mancini, Södeler Weg 15, 61231 Bad Nauheim, Germania, E-mail: info@promontolio.com."
+            ]
+          },
+          {
+            "title": "2. Conclusione del contratto",
+            "paragraphs": [
+              "La presentazione dei prodotti nello shop online non costituisce un'offerta giuridicamente vincolante, bensì un invito non vincolante a inoltrare un ordine.",
+              "Cliccando sul pulsante „Ordina con obbligo di pagamento“ (o su una dicitura equivalente e chiara durante il checkout) l'utente presenta un'offerta vincolante per l'acquisto dei prodotti presenti nel carrello.",
+              "Il contratto si conclude non appena accettiamo l'ordine tramite conferma d'ordine via e-mail oppure avviamo la spedizione della merce."
+            ]
+          },
+          {
+            "title": "3. Prezzi, IVA e spese di spedizione",
+            "paragraphs": [
+              "Tutti i prezzi indicati sono prezzi finali in Euro (€) e includono l'imposta sul valore aggiunto (IVA) di legge applicabile, salvo diversa indicazione espressa.",
+              "Oltre ai prezzi dei prodotti possono applicarsi spese di spedizione, il cui importo viene comunicato in modo chiaro e trasparente durante la procedura d'ordine prima dell'invio dell'ordine."
+            ]
+          },
+          {
+            "title": "4. Condizioni e gestione dei pagamenti",
+            "paragraphs": [
+              "Il pagamento avviene tramite il nostro fornitore di servizi di pagamento Stripe Payments Europe, Ltd. utilizzando i metodi di pagamento resi disponibili di volta in volta durante il checkout.",
+              "L'importo della fattura è esigibile al completamento della procedura d'ordine o di pagamento."
+            ],
+            "subsections": [
+              {
+                "title": "Indicazioni su pagamento e fatturazione",
+                "text": "L'elaborazione del pagamento avviene in forma crittografata tramite Stripe. Dopo la ricezione del pagamento, l'utente riceverà una conferma e la relativa fattura."
+              }
+            ],
+            "list": [
+              "Addebito immediato sul metodo di pagamento scelto durante il checkout",
+              "Indicazione vincolante dell'indirizzo completo di fatturazione e di spedizione da parte del cliente"
+            ]
+          },
+          {
+            "title": "5. Consegna, spedizione e riserva di proprietà",
+            "paragraphs": [
+              "La consegna avviene all'indirizzo di spedizione indicato dal cliente. I tempi di consegna indicati sono non vincolanti, salvo che sia stata eccezionalmente concordata una data di consegna vincolante.",
+              "Fino al completo pagamento del prezzo di acquisto, la merce consegnata resta di nostra proprietà (§ 449 BGB)."
+            ]
+          },
+          {
+            "title": "6. Diritto di recesso per i consumatori",
+            "paragraphs": [
+              "Ai consumatori spetta in linea di principio un diritto legale di recesso secondo quanto previsto dall'informativa sul diritto di recesso (Widerrufsbelehrung) messa a disposizione separatamente sul sito web.",
+              "Specifiche cause legali di esclusione o limitazione – in particolare nella vendita di alimenti sigillati per motivi di tutela della salute o d'igiene (§ 312g cpv. 2 n. 3 BGB) nonché in merito all'assunzione dei costi di restituzione (§ 357 cpv. 5 BGB) – risultano dalla Widerrufsbelehrung."
+            ]
+          },
+          {
+            "title": "7. Garanzia per vizi e responsabilità",
+            "paragraphs": [
+              "Valgono i diritti legali di garanzia per vizi ai sensi del Codice Civile tedesco (BGB). In caso di danni all'imballaggio o alla merce durante il trasporto, chiediamo al cliente di documentarli tempestivamente per quanto possibile.",
+              "Restiamo pienamente responsabili a norma di legge per danni derivanti da dolo o colpa grave, nonché per danni alla vita, all'integrità fisica o alla salute. In caso di lieve negligenza, rispondiamo soltanto per la violazione di obblighi essenziali del contratto (cioè quegli obblighi la cui esecuzione rende possibile il corretto svolgimento del contratto e su cui il cliente fa regolarmente affidamento), e in tal caso la responsabilità è limitata al danno tipico e prevedibile."
+            ]
+          },
+          {
+            "title": "8. Legge applicabile e risoluzione delle controversie",
+            "paragraphs": [
+              "Si applica il diritto della Repubblica Federale di Germania, con esclusione della Convenzione delle Nazioni Unite sui contratti di vendita internazionale di merci (CISG). Per i consumatori, tale scelta di legge vale solo nella misura in cui non venga privata la tutela garantita da disposizioni imperative dell'ordinamento dello Stato in cui il consumatore ha la propria residenza abituale.",
+              "Le informazioni sulla risoluzione online delle controversie e sulla conciliazione dei consumatori sono riportate nell'Impressum."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "route": "/widerruf",
+      "file": "views/widerruf.ejs",
+      "title": "Diritto di Recesso (Widerrufsbelehrung) | Promontolio",
+      "content": {
+        "title": "Informativa sul Diritto di Recesso (Widerrufsbelehrung)",
+        "lastUpdated": "Ultimo aggiornamento: Novembre 2026",
+        "sections": [
+          {
+            "title": "1. Diritto di recesso per i consumatori (esclusione B2B)",
+            "paragraphs": [
+              "Ai consumatori spetta nei contratti a distanza un diritto legale di recesso. È consumatore qualsiasi persona fisica che conclude un negozio giuridico per scopi che non possono essere attribuiti prevalentemente né alla sua attività commerciale né alla sua attività professionale autonoma (§ 13 BGB). Per i clienti commerciali, imprese, ristoranti o professionisti (§ 14 BGB) il diritto di recesso è integralmente escluso.",
+              "Avete il diritto di recedere dal presente contratto entro quattordici giorni senza doverne indicare i motivi.",
+              "Il periodo di recesso è di quattordici giorni a partire dal giorno in cui voi o un terzo, diverso dal vettore e da voi designato, avete acquisito il possesso fisico dei beni (oppure, in caso di consegne parziali, dell'ultimo bene)."
+            ]
+          },
+          {
+            "title": "2. Esercizio del diritto di recesso",
+            "paragraphs": [
+              "Per esercitare il diritto di recesso, siete tenuti a informarci (Giuseppe Mancini, Södeler Weg 15, 61231 Bad Nauheim, Germania, E-mail: info@promontolio.com) della vostra decisione di recedere dal presente contratto tramite una dichiarazione esplicita (ad esempio lettera inviata per posta o e-mail). A tal fine potete utilizzare il modulo tipo di recesso riportato di seguito, che non è tuttavia obbligatorio.",
+              "Per rispettare il termine di recesso, è sufficiente che inviate la comunicazione relativa all'esercizio del diritto di recesso prima della scadenza del periodo di recesso."
+            ]
+          },
+          {
+            "title": "3. Effetti del recesso, ispezione e costi di restituzione",
+            "paragraphs": [
+              "Se recedete dal presente contratto, vi saranno rimborsati tutti i pagamenti che avete effettuato a nostro favore, compresi i costi di consegna (ad eccezione dei costi supplementari derivanti dalla vostra eventuale scelta di un tipo di consegna diverso dal tipo meno costoso di consegna standard da noi offerto), senza indebito ritardo e in ogni caso non oltre quattordici giorni dal giorno in cui siamo informati della vostra decisione di recedere dal presente contratto.",
+              "Detti rimborsi saranno effettuati utilizzando lo stesso mezzo di pagamento da voi usato per la transazione iniziale, salvo che non abbiate espressamente convenuto altrimenti; in ogni caso, non dovrete sostenere alcun costo quale conseguenza di tale rimborso. Il rimborso è sospeso fino al ricevimento fisico dei beni presso la nostra sede e alla relativa verifica d'integrità (oppure fino all'avvenuta dimostrazione da parte vostra di aver rispedito i beni, se precedente).",
+              "Siete pregati di rispedire i beni o di consegnarli a Giuseppe Mancini, Södeler Weg 15, 61231 Bad Nauheim, Germania, senza indebiti ritardi e in ogni caso entro quattordici giorni dal giorno in cui ci avete comunicato il vostro recesso dal presente contratto. Il termine è rispettato se rispedite i beni prima della scadenza del periodo di quattordici giorni.",
+              "Spese di restituzione (§ 357 cpv. 5 BGB): I costi diretti della restituzione dei beni saranno a vostro carico.",
+              "Imballaggio e diminuzione di valore: Per evitare danni durante il trasporto di ritorno delle bottiglie in vetro, si raccomanda di utilizzare l'imballaggio protettivo originale o un imballaggio equivalente antiurto. Siete responsabili per l'eventuale diminuzione del valore dei beni (inclusi rotture o danneggiamenti dovuti a imballaggio inadeguato) risultante da una manipolazione diversa da quella necessaria per stabilire la natura, le caratteristiche e il funzionamento dei beni."
+            ]
+          },
+          {
+            "title": "4. Esclusione o estinzione del diritto di recesso (§ 312g cpv. 2 BGB)",
+            "paragraphs": [
+              "Il diritto di recesso è escluso per i contratti di fornitura di beni che rischiano di deteriorarsi o scadere rapidamente (§ 312g cpv. 2 n. 2 BGB).",
+              "Estinzione anticipata per alimenti sigillati (§ 312g cpv. 2 n. 3 BGB): Il diritto di recesso viene meno anticipatamente nei contratti di fornitura di beni sigillati che non si prestano ad essere restituiti per motivi igienici o connessi alla protezione della salute e sono stati aperti dopo la consegna. Ciò vale in particolare per bottiglie, lattine o contenitori di olio d'oliva e altri prodotti alimentari aperti, svitati o privati della capsula/sigillo di garanzia.",
+              "Confezioni multiple (cartoni da 6 o 12 bottiglie): In caso di acquisto di confezioni multiple, il diritto di recesso decade limitatamente alle singole bottiglie il cui sigillo di garanzia sia stato rimosso, rotto o danneggiato dopo la consegna. Per le bottiglie rimaste integre e con sigillo originale intatto, il diritto di recesso resta invariato."
+            ]
+          },
+          {
+            "title": "5. Modulo tipo di recesso",
+            "paragraphs": [
+              "Se desiderate recedere dal contratto, compilate il presente modulo e inviatelo a: Giuseppe Mancini, Södeler Weg 15, 61231 Bad Nauheim, Germania, E-mail: info@promontolio.com."
+            ],
+            "list": [
+              "Con la presente io/noi (*) notifico/notifichiamo (*) il recesso dal mio/nostro (*) contratto di vendita dei seguenti beni (*):",
+              "Ordinato il (*) / ricevuto il (*):",
+              "Nome del/dei consumatore(i):",
+              "Indirizzo del/dei consumatore(i):",
+              "Firma del/dei consumatore(i) (solo se il presente modulo è notificato in versione cartacea):",
+              "Data: _______________________",
+              "(*) Cancellare la dicitura inutile."
             ]
           }
         ]
@@ -338,14 +511,14 @@
         "title": "Note Legali (Impressum)",
         "sections": [
           {
-            "title": "Informazioni ai sensi del § 5 TMG",
+            "title": "Informazioni ai sensi del § 5 DDG",
             "paragraphs": [
               "Giuseppe Mancini\nSödeler Weg 15\n61231 Bad Nauheim\nGermania"
             ]
           },
           {
             "title": "Contatti",
-            "paragraphs": ["E-mail: info@promontolio.de"]
+            "paragraphs": ["E-mail: info@promontolio.com"]
           },
           {
             "title": "Codice Fiscale / Numero di Identificazione Fiscale",
@@ -391,6 +564,7 @@
           "consentRequired": "Il consenso al trattamento dei dati è obbligatorio.",
           "invalidEmail": "Inserisci un indirizzo email valido.",
           "confirmationSent": "Controlla la tua casella email e conferma la richiesta entro 24 ore.",
+          "confirmationEmailFailed": "La guida è disponibile per il download qui sotto, ma non siamo riusciti a inviare l'email di conferma. Puoi comunque scaricare il PDF.",
           "confirmationExpired": "Il link di conferma non è valido o è scaduto.",
           "confirmed": "La guida è stata inviata. Puoi scaricarla anche qui sotto.",
           "unsubscribed": "Il consenso è stato revocato correttamente.",
@@ -401,7 +575,7 @@
         "mainMessage": "Controlla la tua casella email e conferma la richiesta per ricevere il Compendio Promontolio.",
         "downloadLabel": "Il tuo documento in formato PDF è pronto:",
         "downloadButton": "Scarica il Compendio (PDF)",
-        "confirmationHint": "Per completare la ricezione e rispettare le norme sulla privacy, controlla la tua casella di posta (inclusa la cartella spam).",
+        "confirmationHint": "Puoi scaricare subito la guida qui sopra. Controlla la tua email per confermare la richiesta e ricevere anche il link.",
         "backHome": "Torna alla home"
       }
     },
@@ -462,9 +636,8 @@
       "content": {
         "title": "Grazie per la tua fiducia",
         "paymentText": "Abbiamo ricevuto il tuo pagamento di",
-        "orderPrefix": "La conferma del tuo ordine (n. #",
-        "orderSuffix": ") e la fattura sono state inviate a",
-        "sentText": ".",
+        "orderPrefix": "Numero ordine: #",
+        "orderSuffix": ".",
         "welcomeTitle": "Un saluto dal Gargano 🌿",
         "welcomeText": "Mentre prepariamo il tuo ordine per la spedizione, ti invitiamo a scoprire più da vicino il mondo del nostro olio d'oliva.",
         "downloadGuide": "Scarica la guida PDF",

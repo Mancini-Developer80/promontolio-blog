@@ -14,21 +14,21 @@
         "hero": {
           "titleHighlight": "Zertifiziertes Bio-Olivenöl Extra Vergine aus dem Gargano",
           "subtitleBrand": "Promontolio",
-          "slogan": "Die Reinheit des Gargano, vom Olivenhain bis auf Ihren Tisch.",
-          "description": "Aus apulischem Boden direkt auf Ihren Tisch. Wir kultivieren und pressen nach zertifizierten biologischen Methoden, um die aromatische Ausdruckskraft, die Harmonie und die natürlichen Antioxidantien zu bewahren.",
+          "slogan": "Reines Olivenöl aus ausgewählten Hainen im Gargano",
+          "description": "Wir bewirtschaften unsere Haine zertifiziert biologisch und pressen unsere Oliven besonders schonend – für ein charakterstarkes Öl voller natürlicher Aromen und Antioxidantien. ",
           "primaryCta": "Jetzt Bio-Öl kaufen"
         },
         "sections": [
           {
-            "title": "Die Exzellenz apulischen Bio-Olivenöls",
+            "title": "Unser Bio-Olivenöl Extra Vergine aus Süditalien",
             "features": [
               {
-                "title": "Die Identität des Gargano",
-                "text": "Ein natives Olivenöl extra, das die aromatische Fülle und die Reinheit Apuliens in sich vereint. Nach strengen biologischen Richtlinien hergestellt, ist es die ideale Ergänzung, um jedes Gericht harmonisch zu veredeln."
+                "title": "Naturbelassen und schonend verarbeitet",
+                "text": "Traditionelles Handwerk trifft auf konsequenten Bio-Anbau: Durch schonende Kaltpressung direkt nach der Ernte bleiben wertvolle Inhaltsstoffe und die natürliche Frische der Oliven optimal erhalten."
               },
               {
                 "title": "Ein einzigartiges Terroir zwischen Meer und Hügeln",
-                "text": "Eingebettet zwischen kalkhaltigen Böden und Meeresbrisen profitieren unsere Olivenhaine von einem unvergleichlichen Mikroklima. Die traditionellen Olivensorten Ogliarola und Coratina entfalten hier ein unverwechselbares, komplexes und charakterstarkes Aromaprofil."
+                "text": "Geprägt von kalkhaltigen Böden, milder Meeresbrise und einem besonderen Mikroklima gedeihen in den Hainen des Gargano die traditionellen Sorten Ogliarola und Coratina – und entfalten dort ihr unverwechselbares, komplexes und charakterstarkes Aromaprofil."
               },
               {
                 "title": "Unsere Qualitätsstandards",
@@ -48,7 +48,7 @@
           },
           {
             "title": "Die Authentizität einer limitierten Selektion",
-            "text": "Promontolio entspringt einer kontrollierten und strengen Lieferkette: von Hand geerntete Oliven im vollen Respekt vor der Pflanze, unmittelbare Pressung und ein Aromaprofil, das jedes Gericht harmonisch unterstreicht. Transparente Reinheit, messbare Qualität.",
+            "text": "Promontolio steht für eine lückenlos kontrollierte Lieferkette: baumschonend von Hand geerntete Oliven, sofortige Pressung nach der Ernte und ein ausdrucksstarkes Aromaprofil für die feine Küche. Transparente Herkunft, messbare Qualität.",
             "ctaPrimary": "Jetzt bestellen",
             "ctaSecondary": "Unsere Zertifikate"
           },
@@ -126,15 +126,14 @@
       "content": {
         "hero": {
           "subtitle": "Strenge Selektion im Gargano",
-          "title": "Exzellenz handwerklicher Qualität",
-          "text": "Jede Olivenemte ist ein Werk agronomischer und sensorischer Präzision. Wir bewerten und selektieren die besten Olivenpartien direkt aus den historischen Olivenhainen des Gargano, um Promontolio zum Leben zu erwecken: ein zertifiziertes Bio-Olivenöl von höchster Reinheit – kreiert für Kenner, die Charakter, lückenlose Rückverfolgbarkeit und kompromisslose Qualität suchen."
+          "title": "Handwerkliche Sorgfalt und klare Auswahl",
+          "text": "Hinter jeder guten Ernte stehen präzise Arbeit im Hain und ein geschulter Blick für das beste Ergebnis. Wir bewerten und selektieren ausgewählte Olivenpartien direkt aus historischen Hainen im Gargano. Das Resultat ist Promontolio: ein zertifiziertes Bio-Olivenöl Extra Vergine für Menschen, die unverfälschten Charakter, volle Transparenz und kompromisslose Qualität schätzen."
         },
         "curator": {
-          "badge": "Wer diese Exzellenz einmal erlebt hat, sieht Olivenöl mit völlig anderen Augen: ein geschmacklicher Point of No Return für den Gaumen.",
+          "badge": "Wer einmal echtes Extra Vergine dieser Qualität probiert hat, greift nie wieder zu beliebiger Supermarktware.",
           "title": "Bewertung und Lieferkette",
           "paragraphs": [
-            "Promontolio entsteht nicht nach den Maßstäben einer standardisierten Industrieproduktion, sondern durch einen kompromisslosen Scouting-Prozess. Unser Qualitätsverantwortlicher wählt jeden einzelnen Olivenhain persönlich aus und bewertet die Partien direkt am Baum – noch vor der Ernte. Erst nach strenger Prüfung und der Bestätigung höchster Qualitätsstandards erfolgt die umgehende Ernte und Kaltextraktion vor Ort mit kurzen Wegen.",
-            "Jede Charge wird anschließend strengen sensorischen und chemischen Analysen unterzogen. Nur die Extraktion, die eine perfekte Balance, eine klare Struktur und absolute Spitzenwerte aufweist, wird für unsere limitierte Jahresabfüllung freigegeben."
+            "Statt auf standardisierte Industrieprozesse setzen wir auf persönliche Prüfung vor Ort. Wir wählen jeden Olivenhain gezielt aus und bewerten die Oliven bereits vor der Ernte direkt am Baum. Nur wenn die Qualität der Früchte stimmt, werden sie umgehend geerntet und auf kürzestem Weg kaltgepresst.Nach der Pressung wird jede Charge sowohl sensorisch verkostet als auch im Labor geprüft. Allein die Partien, die durch eine harmonische Balance, klare Aromatik und beste Analysewerte überzeugen, schaffen es in unsere limitierte Jahresabfüllung."
           ]
         },
         "sensoric": {
@@ -142,15 +141,15 @@
           "items": [
             {
               "title": "Fruchtigkeit",
-              "text": "Das Duftprofil entspringt einer Ernte zum optimalen Reifezeitpunkt der Oliven. Die Aromen offenbaren intensive, komplexe Noten von frisch gemähtem Gras, Artischockenblättern und lebendigen pflanzlichen Nuancen – das getreue Spiegelbild einer sofortigen Kaltextraktion bei kontrollierter Temperatur, die die Seele der Frucht unversehrt bewahrt."
+              "text": "Entsteht durch die Ernte zum optimalen Reifezeitpunkt. Das Duftprofil zeigt intensive Noten von frisch gemähtem Gras und grünen Blättern – das direkte Spiegelbild einer sofortigen Kaltextraktion bei kontrollierter Temperatur."
             },
             {
               "title": "Angenehme Schärfe",
-              "text": "Eine lebendige, reine Note, die bereits beim ersten Schluck deutlich wahrnehmbar ist. Dies ist kein Makel und keine unangenehme Schärfe, sondern der spürbare und natürliche Nachweis von Oleocanthal: einem wertvollen Molekül mit einer außergewöhnlichen Konzentration an schützenden Antioxidantien, den Wächtern über Vitalität und Qualität des Öls."
+              "text": "Eine lebendige, saubere Note beim ersten Schluck. Das ist kein Mangel, sondern der natürliche Nachweis von Oleocanthal – einem wertvollen Antioxidans, das für Frische und Qualität steht."
             },
             {
               "title": "Natürliche Bitterkeit",
-              "text": "Eine elegante, reine und anhaltende Nuance, die sich mit angenehmer Tiefe entfaltet. Entgegen weitverbreiteter Annahmen ist Bitterkeit niemals ein Qualitätsmangel: Sie ist die authentische und natürliche Handschrift der Polyphenole – jener kostbaren Antioxidantien, die die Integrität, den Charakter und die gesundheitlichen Eigenschaften eines echten, lebendigen Öls bewahren."
+              "text": "Eine elegante, tiefe Nuance am Gaumen. Entgegen oft geäußerter Irrglauben ist eine leichte Bitterkeit das untrügliche Zeichen für reichlich Polyphenole – jene gesunden Schutzstoffe, die ein echtes, lebendiges Olivenöl ausmachen."
             }
           ]
         },
@@ -158,20 +157,20 @@
           "title": "Analytische Präzision und kontrollierte Lieferkette",
           "paragraphs": [
             "Unser Versprechen für höchste Qualität basiert auf objektiven und überprüfbaren Fakten. Jede ausgewählte Charge wird in zertifizierten Fachlaboratorien strengen chemischen Analysen unterzogen. Dabei überwachen wir entscheidende Parameter wie eine extrem niedrige Säurezahl und eine hohe Konzentration an natürlichen Antioxidantien.",
-            "So garantieren wir ein authentisches, lückenlos rückverfolgbares Bio-Olivenöl Extra Vergine, das den höchsten Qualitätsstandards entspricht – kreiert für Kenner, die maximale Nährstoffintegrität und ein makelloses sensorisches Profil suchen."
+            "So garantieren wir ein echtes, lückenlos nachvollziehbares Bio-Olivenöl, das nicht nur hervorragend schmeckt, sondern auch in seinen inneren Werten überzeugt."
           ],
           "buttonText": "Bio-Olivenöl jetzt bestellen",
           "buttonUrl": "/product"
         },
         "manifesto": {
-          "label": "Limitierte Selektion",
+          "label": "Limitierte Ernte",
           "title": "Gegen den Strom der Massenproduktion",
-          "text": "Während die Logik des Großhandels standardisierte Volumen und anonyme Mischungen vorschreibt, wählt Promontolio den entgegengesetzten Weg: die kompromisslose Konzentration auf das maximale Qualitätspotenzial. Unsere jährliche Verfügbarkeit ist naturgemäß an die biologischen Zyklen und die einzigartigen Merkmale des Gargano-Gebiets gebunden.",
-          "quote": "Wir jagen keinen kommerziellen Massenwünschen hinterher, sondern füllen ausschließlich das ab, was unsere strengen Auslesestandards besteht."
+          "text": "Wo der Großhandel auf Standardisierung setzt, geht Promontolio einen anderen Weg: Wir konzentrieren uns rein auf das maximale Qualitätspotenzial. Unsere Ernte ist jedes Jahr aufs Neue durch die Natur und das Klima des Gargano limitiert. Wir produzieren nicht für den Massenmarkt, sondern füllen nur das ab, was unseren strengen Kriterien standhält.",
+          "quote": "Keine Kompromisse für den Massenmarkt: Abgefüllt wird nur, was unseren strengen Qualitätskriterien entspricht."
         },
         "guide": {
           "badge": "TRANSPARENZ DER LIEFERKETTE",
-          "title": "Das Promontolio-Kompendium",
+          "title": "Unser Guide",
           "lead": "Von der Pflege der Olivenhaine im Gargano bis zur Pressung innerhalb von 6 Stunden. Ein detaillierter Leitfaden zu Terroir, Kaltextraktion und sensorischen Analysen.",
           "emailPlaceholder": "Ihre E-Mail-Adresse",
           "submit": "Leitfaden herunterladen",
@@ -188,30 +187,32 @@
       "content": {
         "hero": {
           "title": "Unsere Selektion",
-          "text": "Exzellentes biologisches natives Olivenöl extra aus dem Gargano: eine transparente, strenge Lieferkette mit schneller Kaltextraktion, um die biologische Vitalität der Polyphenole und das unversehrte sensorische Profil zu bewahren."
+          "text": "Exzellentes biologisches natives Olivenöl extra aus dem Gargano: eine transparente, strenge Lieferkette mit schneller Kaltextraktion, um die biologische Vitalität der Polyphenole und dassensorische Profil zu bewahren."
         },
         "product": {
           "badge": "Premium Bio-Qualität",
           "title": "Bio-Olivenöl Extra Vergine",
-          "subtitle": "Elegante 0,75l Glasflasche",
+          "subtitle": "0,75l Glasflasche",
           "addToCart": "In den Warenkorb"
         },
         "bundles": [
           {
             "name": "6er-Karton",
             "price": "96,00 €",
-            "detail": "16,00 € pro Flasche"
+            "detail": "16,00 € pro Flasche",
+            "extra": "5,90€ Versandkosten für 6 Flaschen"
           },
           {
             "name": "12er-Karton",
             "price": "192,00 €",
-            "detail": "Kostenloser Versand 🚀",
+            "detail": "16,00 € pro Flasche",
+            "extra": "5,90€ Versandkosten für 12 Flaschen",
             "badge": "Bestseller"
           }
         ],
         "b2b": {
           "title": "Individuelle Bestellmengen?",
-          "text": "Für die gehobene Gastronomie, Präsentkörbe oder Großbestellungen bieten wir maßgeschneiderte Konditionen und exklusiv ausgewählte Chargen.",
+          "text": "Für die Gastronomie oder andere Bestellmengen schreiben Sie uns gerne eine Anfrage.",
           "cta": "ANGEBOT ANFORDERN"
         },
         "details": {
@@ -231,7 +232,7 @@
         },
         "guide": {
           "badge": "TRANSPARENZ DER LIEFERKETTE",
-          "title": "Das Promontolio-Kompendium",
+          "title": "Unser Guide",
           "text": "Von der Pflege der Olivenhaine im Gargano bis zur zeitnahen Pressung. Laden Sie den kostenlosen Ratgeber herunter und entdecken Sie den gesamten Prozess, der die Qualität und die Aromen unseres Öls bewahrt.",
           "button": "RATGEBER HERUNTERLADEN",
           "privacy": "Mit dem Absenden stimmen Sie unserer Datenschutzerklärung zu.",
@@ -281,44 +282,138 @@
       "title": "Datenschutzerklärung | Promontolio",
       "content": {
         "title": "Datenschutzerklärung",
+        "lastUpdated": "Stand: November 2026",
         "sections": [
           {
-            "title": "1. Datenschutz auf einen Blick",
+            "title": "1. Datenschutz auf einen Blick und Verantwortlicher",
             "subsections": [
               {
                 "title": "Allgemeine Hinweise",
-                "text": "Die folgenden Hinweise geben einen einfachen Überblick darüber, was mit Ihren personenbezogenen Daten passiert, wenn Sie diese Website besuchen. Personenbezogene Daten sind alle Daten, mit denen Sie persönlich identifiziert werden können."
-              }
-            ]
-          },
-          {
-            "title": "2. Datenerfassung auf dieser Website",
-            "subsections": [
-              {
-                "title": "Wer ist verantwortlich für die Datenerfassung auf dieser Website?",
-                "text": "Die Datenverarbeitung auf dieser Website erfolgt durch den Websitebetreiber. Dessen Kontaktdaten können Sie dem Impressum dieser Website entnehmen."
+                "text": "Die folgenden Hinweise geben einen einfachen und klaren Überblick darüber, was mit Ihren personenbezogenen Daten passiert, wenn Sie diese Website (promontolio.com) besuchen. Personenbezogene Daten sind alle Daten, mit denen Sie persönlich identifiziert werden können."
               },
               {
-                "title": "Wie erfassen wir Ihre Daten?",
-                "text": "Ihre Daten werden zum einen dadurch erhoben, dass Sie uns diese mitteilen. Hierbei kann es sich z. B. um Daten handeln, die Sie in ein Kontaktformular eingeben oder beim Anfordern des PDF-Guides angeben."
+                "title": "Verantwortlicher für die Datenverarbeitung",
+                "text": "Die Datenverarbeitung auf dieser Website erfolgt durch den Websitebetreiber: Giuseppe Mancini, Södeler Weg 15, 61231 Bad Nauheim, Deutschland. E-Mail: info@promontolio.com."
               }
             ]
           },
           {
-            "title": "3. Lead-Generierung, Kontaktformular und PDF-Guide",
-            "paragraphs": [
-              "Kontaktformular: Wenn Sie uns per Kontaktformular Anfragen zukommen lassen, werden Ihre Angaben aus dem Anfrageformular inklusive der von Ihnen dort angegebenen Kontaktdaten zwecks Bearbeitung der Anfrage und für den Fall von Anschlussfragen bei uns gespeichert (Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO).",
-              "PDF-Guide & Newsletter: Wenn Sie den auf der Website angebotenen PDF-Guide beziehen möchten, benötigen wir von Ihnen eine E-Mail-Adresse. Wir verwenden das sogenannte Double-Opt-In-Verfahren, um sicherzustellen, dass Sie der Inhaber der angegebenen E-Mail-Adresse sind.",
-              "Speicherung in der Datenbank: Ihre Daten werden über unser Datenbanksystem (verwaltet mit Prisma ORM) sicher gespeichert, bis Sie Ihre Einwilligung zur Speicherung widerrufen oder der Zweck für die Datenspeicherung entfällt.",
-              "Rechtsgrundlage: Die Verarbeitung der E-Mail-Adresse für den PDF-Guide erfolgt auf Grundlage Ihrer Einwilligung (Art. 6 Abs. 1 lit. a DSGVO)."
+            "title": "2. Hosting, Sicherheit und technische Infrastruktur",
+            "subsections": [
+              {
+                "title": "Server-Log-Dateien",
+                "text": "Der Provider der Seiten erhebt und speichert automatisch Informationen in sogenannten Server-Log-Dateien, die Ihr Browser automatisch an uns übermittelt (anonymisierte IP-Adresse, Browsertyp und -version, verwendetes Betriebssystem, Referrer-URL, Hostname des zugreifenden Rechners und Uhrzeit der Serveranfrage). Eine Zusammenführung dieser Daten mit anderen Datenquellen wird nicht vorgenommen. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an der technisch fehlerfreien Darstellung und der Sicherheit der Website)."
+              },
+              {
+                "title": "Hosting und Datenbank (Google Cloud & Supabase)",
+                "text": "Wir hosten unsere Webanwendung auf der Google Cloud Platform (Cloud Run), bereitgestellt von Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland. Für unsere Datenbank nutzen wir Supabase (Supabase Inc., 970 Toa Payoh North #07-04, Singapur 318992), wobei die Datenbankinstanz auf Servern innerhalb der Europäischen Union betrieben wird. Mit beiden Anbietern bestehen DSGVO-konforme Auftragsverarbeitungsverträge (Data Processing Addenda bzw. Standardvertragsklauseln). Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO."
+              },
+              {
+                "title": "Cloudflare (CDN und Sicherheit)",
+                "text": "Wir nutzen Dienste von Cloudflare Inc., 101 Townsend St., San Francisco, CA 94107, USA, zur Optimierung der Ladezeiten und zum Schutz der Website vor Cyberangriffen. Cloudflare fungiert als Reverse Proxy und verarbeitet den Netzwerkverkehr (einschließlich der IP-Adresse). Die Verarbeitung erfolgt auf Grundlage unseres berechtigten Interesses an einer sicheren und effizienten Bereitstellung der Website (Art. 6 Abs. 1 lit. f DSGVO). Cloudflare ist nach dem EU-US Data Privacy Framework zertifiziert."
+              }
             ]
           },
           {
-            "title": "4. Ihre Rechte (Auskunft, Löschung und Widerruf)",
+            "title": "3. Cookies und Einwilligungsverwaltung",
             "paragraphs": [
-              "Sie haben im Rahmen der geltenden gesetzlichen Bestimmungen jederzeit das Recht auf unentgeltliche Auskunft über Ihre gespeicherten personenbezogenen Daten, deren Herkunft und Empfänger und den Zweck der Datenverarbeitung und ggf. ein Recht auf Berichtigung oder Löschung dieser Daten.",
-              "Sie können eine bereits erteilte Einwilligung jederzeit mit Wirkung für die Zukunft widerrufen.",
-              "Hierzu sowie zu weiteren Fragen zum Thema personenbezogene Daten können Sie sich jederzeit unter der im Impressum angegebenen Adresse an uns wenden."
+              "Unsere Website verwendet sogenannte Cookies. Technisch notwendige Cookies (z. B. für die Warenkorbfunktion und die Speicherung der gewählten Sprache) werden auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO sowie § 25 Abs. 2 Nr. 2 TDDDG gespeichert.",
+              "Alle weiteren Cookies (insbesondere Analyse-Cookies) werden ausschließlich nach Ihrer vorherigen ausdrücklichen Einwilligung über unser Cookie-Banner gesetzt (Art. 6 Abs. 1 lit. a DSGVO und § 25 Abs. 1 TDDDG). Sie können Ihre Einwilligung jederzeit über die Cookie-Einstellungen im Footer der Website ändern oder widerrufen."
+            ]
+          },
+          {
+            "title": "4. Webanalyse: Google Analytics 4",
+            "paragraphs": [
+              "Diese Website nutzt Google Analytics 4, einen Webanalysedienst der Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland (Google). Google Analytics verwendet Cookies und ähnliche Technologien, die eine Analyse der Benutzung der Website durch Sie ermöglichen. In Google Analytics 4 ist die IP-Anonymisierung standardmäßig aktiviert.",
+              "Die Nutzung von Google Analytics erfolgt ausschließlich auf Grundlage Ihrer vorherigen ausdrücklichen Einwilligung (Art. 6 Abs. 1 lit. a DSGVO und § 25 Abs. 1 TDDDG). Sie können Ihre Einwilligung jederzeit mit Wirkung für die Zukunft über die Cookie-Einstellungen widerrufen. Google LLC ist nach dem EU-US Data Privacy Framework zertifiziert."
+            ]
+          },
+          {
+            "title": "5. Einkäufe im Online-Shop und Zahlungen (Stripe)",
+            "subsections": [
+              {
+                "title": "Vertragsabwicklung und Versand",
+                "text": "Wir erheben, verarbeiten und nutzen personenbezogene Daten (Name, Rechnungs- und Lieferadresse, E-Mail-Adresse, Bestelldaten) nur insoweit, als sie für die Begründung, inhaltliche Ausgestaltung oder Änderung des Vertragsverhältnisses und für die Lieferung der bestellten Ware erforderlich sind (Art. 6 Abs. 1 lit. b DSGVO). Die Adressdaten werden im erforderlichen Umfang an das mit der Lieferung beauftragte Versandunternehmen übermittelt. Rechnungs- und Transaktionsdaten werden zur Erfüllung steuer- und handelsrechtlicher Aufbewahrungspflichten gespeichert (Art. 6 Abs. 1 lit. c DSGVO)."
+              },
+              {
+                "title": "Zahlungsabwicklung über Stripe",
+                "text": "Für die Zahlungsabwicklung setzen wir den Zahlungsdienstleister Stripe Payments Europe, Ltd., 1 Grand Canal Street Lower, Grand Canal Dock, Dublin, Irland (Stripe) ein. Die von Ihnen eingegebenen Zahlungsdaten werden verschlüsselt direkt an Stripe übermittelt, um die Zahlung auszuführen (Art. 6 Abs. 1 lit. b DSGVO) und Betrug vorzubeugen (Art. 6 Abs. 1 lit. f DSGVO). Stripe kann Daten an die Muttergesellschaft Stripe, Inc. in den USA übermitteln; diese Übermittlung ist durch das EU-US Data Privacy Framework abgesichert. Weitere Informationen finden Sie in der Datenschutzerklärung von Stripe: https://stripe.com/de/privacy."
+              }
+            ]
+          },
+          {
+            "title": "6. Lead-Generierung, Kontaktformular und PDF-Guide",
+            "paragraphs": [
+              "Kontaktformular und E-Mail: Wenn Sie uns per Kontaktformular oder E-Mail Anfragen zukommen lassen, werden Ihre Angaben aus der Anfrage inklusive der dort angegebenen Kontaktdaten zwecks Bearbeitung der Anfrage und für den Fall von Anschlussfragen gespeichert (Rechtsgrundlage: Art. 6 Abs. 1 lit. b oder lit. f DSGVO). Für die E-Mail-Kommunikation nutzen wir Zoho Mail (Zoho Corporation B.V., Beneluxlaan 4B, 3527 HT Utrecht, Niederlande, mit Servern in der EU).",
+              "PDF-Guide & Newsletter (Double-Opt-In): Wenn Sie den auf der Website angebotenen PDF-Guide beziehen möchten, benötigen wir von Ihnen eine E-Mail-Adresse. Wir verwenden das sogenannte Double-Opt-In-Verfahren, um sicherzustellen, dass Sie der Inhaber der angegebenen E-Mail-Adresse sind.",
+              "Speicherung in der Datenbank: Ihre Daten werden sicher in unserer auf Supabase gehosteten PostgreSQL-Datenbank (verwaltet über Prisma ORM) gespeichert, bis Sie Ihre Einwilligung zur Speicherung widerrufen oder der Zweck für die Datenspeicherung entfällt.",
+              "Rechtsgrundlage: Die Verarbeitung der E-Mail-Adresse für den PDF-Guide und den Newsletter erfolgt auf Grundlage Ihrer Einwilligung (Art. 6 Abs. 1 lit. a DSGVO), die jederzeit widerrufen werden kann."
+            ]
+          },
+          {
+            "title": "7. Ihre Rechte und Beschwerderecht",
+            "paragraphs": [
+              "Sie haben im Rahmen der geltenden gesetzlichen Bestimmungen jederzeit das Recht auf unentgeltliche Auskunft über Ihre gespeicherten personenbezogenen Daten, deren Herkunft und Empfänger und den Zweck der Datenverarbeitung (Art. 15 DSGVO) sowie ein Recht auf Berichtigung (Art. 16 DSGVO), Löschung (Art. 17 DSGVO), Einschränkung der Verarbeitung (Art. 18 DSGVO) und Datenübertragbarkeit (Art. 20 DSGVO). Eine bereits erteilte Einwilligung können Sie jederzeit mit Wirkung für die Zukunft widerrufen.",
+              "Sie haben zudem das Recht, Beschwerde bei einer Datenschutz-Aufsichtsbehörde einzulegen (Art. 77 DSGVO). Die für unseren Standort zuständige Aufsichtsbehörde ist: Der Hessische Beauftragte für Datenschutz und Informationsfreiheit, Postfach 3163, 65021 Wiesbaden, Deutschland."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "route": "/widerruf",
+      "file": "views/widerruf.ejs",
+      "title": "Widerrufsbelehrung | Promontolio",
+      "content": {
+        "title": "Widerrufsbelehrung",
+        "lastUpdated": "Stand: November 2026",
+        "sections": [
+          {
+            "title": "1. Widerrufsrecht für Verbraucher (Ausschluss für Unternehmer)",
+            "paragraphs": [
+              "Verbrauchern steht bei Fernabsatzverträgen grundsätzlich ein gesetzliches Widerrufsrecht zu. Verbraucher ist jede natürliche Person, die ein Rechtsgeschäft zu Zwecken abschließt, die überwiegend weder ihrer gewerblichen noch ihrer selbständigen beruflichen Tätigkeit zugerechnet werden können (§ 13 BGB). Für Unternehmer im Sinne des § 14 BGB (z. B. Gastronomiebetriebe, Wiederverkäufer oder gewerbliche Kunden) besteht kein gesetzliches Widerrufsrecht.",
+              "Sie haben das Recht, binnen vierzehn Tagen ohne Angabe von Gründen diesen Vertrag zu widerrufen.",
+              "Die Widerrufsfrist beträgt vierzehn Tage ab dem Tag, an dem Sie oder ein von Ihnen benannter Dritter, der nicht der Beförderer ist, die Waren (bzw. bei Teillieferungen die letzte Ware) in Besitz genommen haben bzw. hat."
+            ]
+          },
+          {
+            "title": "2. Ausübung des Widerrufsrechts",
+            "paragraphs": [
+              "Um Ihr Widerrufsrecht auszuüben, müssen Sie uns (Giuseppe Mancini, Södeler Weg 15, 61231 Bad Nauheim, Deutschland, E-Mail: info@promontolio.com) mittels einer eindeutigen Erklärung (z. B. ein mit der Post versandter Brief oder eine E-Mail) über Ihren Entschluss, diesen Vertrag zu widerrufen, informieren. Sie können dafür das unten beigefügte Muster-Widerrufsformular verwenden, das jedoch nicht vorgeschrieben ist.",
+              "Zur Wahrung der Widerrufsfrist reicht es aus, dass Sie die Mitteilung über die Ausübung des Widerrufsrechts vor Ablauf der Widerrufsfrist absenden."
+            ]
+          },
+          {
+            "title": "3. Folgen des Widerrufs, Prüfung und Rücksendekosten",
+            "paragraphs": [
+              "Wenn Sie diesen Vertrag widerrufen, haben wir Ihnen alle Zahlungen, die wir von Ihnen erhalten haben, einschließlich der Lieferkosten (mit Ausnahme der zusätzlichen Kosten, die sich daraus ergeben, dass Sie eine andere Art der Lieferung als die von uns angebotene, günstigste Standardlieferung gewählt haben), unverzüglich und spätestens binnen vierzehn Tagen ab dem Tag zurückzuzahlen, an dem die Mitteilung über Ihren Widerruf dieses Vertrags bei uns eingegangen ist.",
+              "Für diese Rückzahlung verwenden wir dasselbe Zahlungsmittel, das Sie bei der ursprünglichen Transaktion eingesetzt haben, es sei denn, mit Ihnen wurde ausdrücklich etwas anderes vereinbart; in keinem Fall werden Ihnen wegen dieser Rückzahlung Entgelte berechnet. Wir können die Rückzahlung verweigern, bis wir die Waren wieder bei uns zurückerhalten und auf Unversehrtheit geprüft haben oder bis Sie den Nachweis erbracht haben, dass Sie die Waren zurückgesandt haben, je nachdem, welches der frühere Zeitpunkt ist.",
+              "Sie haben die Waren unverzüglich und in jedem Fall spätestens binnen vierzehn Tagen ab dem Tag, an dem Sie uns über den Widerruf dieses Vertrags unterrichten, an Giuseppe Mancini, Södeler Weg 15, 61231 Bad Nauheim, Deutschland zurückzusenden oder zu übergeben. Die Frist ist gewahrt, wenn Sie die Waren vor Ablauf der Frist von vierzehn Tagen absenden.",
+              "Rücksendekosten (§ 357 Abs. 5 BGB): Sie tragen die unmittelbaren Kosten der Rücksendung der Waren.",
+              "Verpackung und Wertersatz: Um Transportschäden bei der Rücksendung von Glasflaschen zu vermeiden, bitten wir darum, die Originalverpackung oder eine gleichwertige bruchsichere Verpackung zu verwenden. Sie müssen für einen etwaigen Wertverlust der Waren (einschließlich Bruch- oder Transportschäden infolge unzureichender Rücksendeverpackung) nur aufkommen, wenn dieser Wertverlust auf einen zur Prüfung der Beschaffenheit, Eigenschaften und Funktionsweise der Waren nicht notwendigen Umgang mit ihnen zurückzuführen ist."
+            ]
+          },
+          {
+            "title": "4. Ausschluss bzw. Erlöschen des Widerrufsrechts (§ 312g Abs. 2 BGB)",
+            "paragraphs": [
+              "Das Widerrufsrecht besteht nicht bei Verträgen zur Lieferung von Waren, die schnell verderben können oder deren Verfallsdatum schnell überschritten würde (§ 312g Abs. 2 Nr. 2 BGB).",
+              "Vorzeitiges Erlöschen bei versiegelten Lebensmitteln (§ 312g Abs. 2 Nr. 3 BGB): Das Widerrufsrecht erlischt vorzeitig bei Verträgen zur Lieferung versiegelter Waren, die aus Gründen des Gesundheitsschutzes oder der Hygiene nicht zur Rückgabe geeignet sind, wenn ihre Versiegelung nach der Lieferung entfernt wurde. Dies gilt insbesondere für geöffnete, aufgeschraubte oder ihrer Garantiekapsel bzw. Versiegelung beraubte Flaschen, Kanister oder Behältnisse mit Olivenöl und sonstigen Lebensmitteln.",
+              "Vorratspackungen (6er- oder 12er-Kartons): Beim Kauf von Mehrstück- oder Vorratspackungen erlischt das Widerrufsrecht hinsichtlich derjenigen einzelnen Flaschen, deren Garantiesiegel nach der Lieferung entfernt, gebrochen oder beschädigt wurde. Für unversehrte und weiterhin originalversiegelte Flaschen bleibt das Widerrufsrecht unberührt."
+            ]
+          },
+          {
+            "title": "5. Muster-Widerrufsformular",
+            "paragraphs": [
+              "Wenn Sie den Vertrag widerrufen wollen, dann füllen Sie bitte dieses Formular aus und senden Sie es zurück an: Giuseppe Mancini, Södeler Weg 15, 61231 Bad Nauheim, Deutschland, E-Mail: info@promontolio.com."
+            ],
+            "list": [
+              "Hiermit widerrufe(n) ich/wir (*) den von mir/uns (*) abgeschlossenen Vertrag über den Kauf der folgenden Waren (*):",
+              "Bestellt am (*) / erhalten am (*):",
+              "Name des/der Verbraucher(s):",
+              "Anschrift des/der Verbraucher(s):",
+              "Unterschrift des/der Verbraucher(s) (nur bei Mitteilung auf Papier):",
+              "Datum: _______________________",
+              "(*) Unzutreffendes streichen."
             ]
           }
         ]
@@ -331,14 +426,14 @@
         "title": "Impressum",
         "sections": [
           {
-            "title": "Angaben gemäß § 5 TMG",
+            "title": "Angaben gemäß § 5 DDG",
             "paragraphs": [
               "Giuseppe Mancini\nSödeler Weg 15\n61231 Bad Nauheim\nDeutschland"
             ]
           },
           {
             "title": "Kontakt",
-            "paragraphs": ["E-Mail: info@promontolio.de"]
+            "paragraphs": ["E-Mail: info@promontolio.com"]
           },
           {
             "title": "Steuernummer",
@@ -372,6 +467,83 @@
       }
     },
     {
+      "route": "/agb",
+      "file": "views/agb.ejs",
+      "title": "AGB | Promontolio",
+      "content": {
+        "title": "Allgemeine Geschäftsbedingungen (AGB)",
+        "lastUpdated": "Stand: November 2026",
+        "sections": [
+          {
+            "title": "1. Geltungsbereich und Anbieter",
+            "paragraphs": [
+              "Diese Allgemeinen Geschäftsbedingungen (nachfolgend „AGB“) gelten für alle Bestellungen, die über den Online-Shop unter promontolio.com durch Verbraucher (§ 13 BGB) und Unternehmer (§ 14 BGB) abgegeben werden.",
+              "Anbieter und Vertragspartner ist: Giuseppe Mancini, Södeler Weg 15, 61231 Bad Nauheim, Deutschland, E-Mail: info@promontolio.com."
+            ]
+          },
+          {
+            "title": "2. Vertragsschluss",
+            "paragraphs": [
+              "Die Darstellung der Produkte im Online-Shop stellt kein rechtlich bindendes Angebot, sondern eine unverbindliche Aufforderung zur Bestellung dar.",
+              "Durch Anklicken des Buttons „Zahlungspflichtig bestellen“ (oder einer entsprechend eindeutigen Bezeichnung im Checkout-Prozess) geben Sie ein verbindliches Angebot zum Kauf der im Warenkorb befindlichen Waren ab.",
+              "Der Vertrag kommt zustande, sobald wir Ihre Bestellung durch eine Auftragsbestätigung per E-Mail annehmen oder die Ware in den Versand geben."
+            ]
+          },
+          {
+            "title": "3. Preise, Umsatzsteuer und Versandkosten",
+            "paragraphs": [
+              "Alle angegebenen Preise sind Endpreise in Euro (€) und enthalten die jeweils geltende gesetzliche Umsatzsteuer, sofern nicht ausdrücklich etwas anderes angegeben ist.",
+              "Zusätzlich zu den angegebenen Produktpreisen fallen gegebenenfalls Versandkosten an, deren Höhe im Rahmen des Bestellvorgangs vor Abgabe der Bestellung klar und deutlich mitgeteilt wird."
+            ]
+          },
+          {
+            "title": "4. Zahlungsbedingungen und Zahlungsabwicklung",
+            "paragraphs": [
+              "Die Zahlung erfolgt über unseren Zahlungsdienstleister Stripe Payments Europe, Ltd. unter Verwendung der im Checkout jeweils angebotenen Zahlungsmethoden.",
+              "Der Rechnungsbetrag ist mit Abschluss des Bestell- bzw. Zahlungsvorgangs fällig."
+            ],
+            "subsections": [
+              {
+                "title": "Hinweise zu Zahlung und Rechnungsstellung",
+                "text": "Die Abwicklung der Zahlung erfolgt verschlüsselt über Stripe. Nach erfolgreichem Zahlungseingang erhalten Sie eine Bestätigung sowie Ihre Rechnung."
+              }
+            ],
+            "list": [
+              "Sofortige Belastung des gewählten Zahlungsmittels im Rahmen des Checkouts",
+              "Verbindliche Angabe der vollständigen Rechnungs- und Lieferadresse durch den Kunden"
+            ]
+          },
+          {
+            "title": "5. Lieferung, Versand und Eigentumsvorbehalt",
+            "paragraphs": [
+              "Die Lieferung erfolgt an die vom Kunden angegebene Lieferadresse. Angaben zu Lieferzeiten sind unverbindlich, sofern nicht ausnahmsweise ein verbindlicher Liefertermin zugesagt wurde.",
+              "Bis zur vollständigen Bezahlung des Kaufpreises bleibt die gelieferte Ware unser Eigentum (§ 449 BGB)."
+            ]
+          },
+          {
+            "title": "6. Widerrufsrecht für Verbraucher",
+            "paragraphs": [
+              "Verbrauchern steht grundsätzlich ein gesetzliches Widerrufsrecht nach Maßgabe der gesondert auf der Website bereitgestellten Widerrufsbelehrung zu.",
+              "Besondere gesetzliche Ausschluss- und Beschränkungsgründe – insbesondere beim Verkauf versiegelter Lebensmittel aus Gründen des Gesundheitsschutzes oder der Hygiene (§ 312g Abs. 2 Nr. 3 BGB) sowie hinsichtlich der Kostentragung bei der Rücksendung (§ 357 Abs. 5 BGB) – ergeben sich aus der Widerrufsbelehrung."
+            ]
+          },
+          {
+            "title": "7. Mängelhaftung und Haftung",
+            "paragraphs": [
+              "Es gelten die gesetzlichen Mängelhaftungsrechte nach dem Bürgerlichen Gesetzbuch (BGB). Bei Schäden an der Verpackung oder Ware während des Transports bitten wir Kunden, diese nach Möglichkeit zeitnah zu dokumentieren.",
+              "Wir haften unbeschränkt bei Vorsatz und grober Fahrlässigkeit sowie für Schäden aus der Verletzung des Lebens, des Körpers oder der Gesundheit. Bei leicht fahrlässiger Verletzung wesentlicher Vertragspflichten (Pflichten, deren Erfüllung die ordnungsgemäße Durchführung des Vertrags überhaupt erst ermöglicht und auf deren Einhaltung der Kunde regelmäßig vertraut) haften wir nur auf den vertragstypischen, vorhersehbaren Schaden."
+            ]
+          },
+          {
+            "title": "8. Anwendbares Recht und Streitbeilegung",
+            "paragraphs": [
+              "Es gilt das Recht der Bundesrepublik Deutschland unter Ausschluss des UN-Kaufrechts (CISG). Bei Verbrauchern gilt diese Rechtswahl nur insoweit, als hierdurch nicht der Schutz entzogen wird, der durch zwingende Bestimmungen des Rechts des Staates gewährt wird, in dem der Verbraucher seinen gewöhnlichen Aufenthalt hat.Wir sind zur Teilnahme an einem Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle weder verpflichtet noch bereit."
+            ]
+          }
+        ]
+      }
+    },
+    {
       "route": "/thanks",
       "file": "views/thanks.ejs",
       "metaTags": {
@@ -382,6 +554,7 @@
           "consentRequired": "Die Einwilligung ist obligatorisch.",
           "invalidEmail": "Bitte geben Sie eine gültige E-Mail-Adresse ein.",
           "confirmationSent": "Prüfen Sie Ihr Postfach und bestätigen Sie die Anfrage innerhalb von 24 Stunden.",
+          "confirmationEmailFailed": "Der Guide kann unten heruntergeladen werden, aber die Bestätigungs-E-Mail konnte nicht gesendet werden.",
           "confirmationExpired": "Der Bestätigungslink ist ungültig oder abgelaufen.",
           "confirmed": "Der Guide wurde versendet. Sie können ihn auch unten herunterladen.",
           "unsubscribed": "Ihre Einwilligung wurde erfolgreich widerrufen.",
@@ -392,7 +565,7 @@
         "mainMessage": "Prüfen Sie Ihr Postfach und bestätigen Sie Ihre Anfrage, um das Promontolio-Kompendium zu erhalten.",
         "downloadLabel": "Ihr PDF-Dokument ist bereit:",
         "downloadButton": "Kompendium herunterladen (PDF)",
-        "confirmationHint": "Bitte überprüfen Sie Ihren Posteingang (sowie den Spam-Ordner), um den Erhalt zu bestätigen.",
+        "confirmationHint": "Sie können den Guide oben sofort herunterladen. Bitte prüfen Sie Ihre E-Mail, um die Anfrage zu bestätigen und auch den Download-Link zu erhalten.",
         "backHome": "Zur Startseite"
       }
     },
@@ -453,9 +626,8 @@
       "content": {
         "title": "Vielen Dank für Ihr Vertrauen",
         "paymentText": "Wir haben Ihre Zahlung über",
-        "orderPrefix": "Eine Bestätigung Ihrer Bestellung (Nr. #",
-        "orderSuffix": ") sowie die Rechnung wurden soeben an",
-        "sentText": "versandt.",
+        "orderPrefix": "Bestellreferenz: #",
+        "orderSuffix": ".",
         "welcomeTitle": "Ein Willkommensgruß aus dem Gargano 🌿",
         "welcomeText": "Während wir Ihre Bestellung für den Versand vorbereiten, laden wir Sie ein, tiefer in die Welt unseres Olivenöls einzutauchen.",
         "downloadGuide": "PDF-Guide herunterladen",

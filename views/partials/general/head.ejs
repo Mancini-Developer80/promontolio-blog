@@ -1,5 +1,9 @@
 <% const seoPage = typeof pageMeta !== 'undefined' ? pageMeta : {}; %>
 <% const seoMeta = seoPage.metaTags || {}; %>
+<% const ogTitle = title || seoPage.title || seoMeta.title || 'Promontolio'; %>
+<% const ogDescription = (typeof metaDescription !== 'undefined' ? metaDescription : '') || seoPage.metaDescription || seoMeta.metaDescription || ''; %>
+<% const ogImage = (typeof ogImageUrl !== 'undefined' && ogImageUrl) || 'https://promontolio.com/image/hilltop-olive-grove-overlooking-sea.webp'; %>
+
 <title><%= title || seoPage.title || seoMeta.title || '' %></title>
 <meta charset="UTF-8" />
 <meta
@@ -7,6 +11,18 @@
   content="width=device-width, 
 initial-scale=1.0"
 />
+
+<!-- Open Graph (WhatsApp & Social Preview) -->
+<meta property="og:type" content="website" />
+<meta property="og:title" content="<%= ogTitle %>" />
+<% if (ogDescription) { %>
+<meta property="og:description" content="<%= ogDescription %>" />
+<% } %>
+<meta property="og:image" content="<%= ogImage %>" />
+<% if (typeof canonicalUrl !== 'undefined' && canonicalUrl) { %>
+<meta property="og:url" content="<%= canonicalUrl %>" />
+<% } %>
+
 <% const description = metaDescription || seoPage.metaDescription || seoMeta.metaDescription; %>
 <% const keywords = metaKeywords || seoPage.metaKeywords || seoMeta.metaKeywords; %>
 <% if (description) { %>
@@ -15,6 +31,14 @@ initial-scale=1.0"
 <meta name="keywords" content="<%= keywords %>" />
 <% } %>
 <meta name="google-site-verification" content="sUbnzPeL3Vo4R7uXRNLCd4gwXAr5hKTbnRrViUHppUw" />
+<% if (typeof googleAnalyticsId !== 'undefined' && googleAnalyticsId) { %>
+<meta name="google-analytics-id" content="<%= googleAnalyticsId %>" />
+<% } %>
+<link rel="icon" type="image/svg+xml" href="/image/favicon.svg">
+<link rel="icon" type="image/png" sizes="96x96" href="/image/favicon-96x96.png">
+<link rel="shortcut icon" href="/image/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="/image/apple-touch-icon.png">
+<link rel="manifest" href="/image/site.webmanifest">
 <% if (typeof canonicalUrl !== 'undefined' && canonicalUrl) { %>
 <link rel="canonical" href="<%= canonicalUrl %>" />
 <% } %>
@@ -46,5 +70,19 @@ initial-scale=1.0"
   rel="stylesheet"
 />
 
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag() {
+    window.dataLayer.push(arguments);
+  }
+  gtag("consent", "default", {
+    ad_storage: "denied",
+    analytics_storage: "denied",
+    ad_user_data: "denied",
+    ad_personalization: "denied",
+    wait_for_update: 500,
+  });
+</script>
 <script src="/js/script.js" defer></script>
 <script src="/js/cart.js" defer></script>
+<script src="/js/cookie-consent.js" defer></script>

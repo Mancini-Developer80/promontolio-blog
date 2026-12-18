@@ -376,6 +376,10 @@ body.product-page {
         filter: brightness(0) invert(1) !important;
       }
     }
+
+    .navbar__menu .navbar__link {
+      color: $white !important;
+    }
   }
 
   /* 2. Header compatto: meno spazio tra navbar e contenuto */
@@ -415,8 +419,11 @@ body.product-page {
       display: flex !important;
       flex-direction: column !important;
       gap: $space-md;
+      width: 100%;
+      align-items: center;
     }
     .about-text {
+      width: 100%;
       margin-bottom: $space-sm;
       h2 {
         font-size: $type-h3;
@@ -425,7 +432,8 @@ body.product-page {
   }
 
   .value-table {
-    max-width: 100%;
+    width: 100%;
+    max-width: 28rem;
     margin: 0 auto;
   }
 }

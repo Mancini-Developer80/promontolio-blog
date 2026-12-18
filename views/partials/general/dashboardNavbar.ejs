@@ -13,6 +13,12 @@
           <i class="fas fa-chart-line"></i> Dashboard
         </a>
         <a
+          href="/admin/orders"
+          class="nav-link <%= (locals.path && path.includes('/admin/orders')) ? 'active' : '' %>"
+        >
+          <i class="fas fa-shopping-basket"></i> Ordini
+        </a>
+        <a
           href="/admin/blog"
           class="nav-link <%= (locals.path && path.includes('/admin/blog')) ? 'active' : '' %>"
         >

@@ -198,14 +198,12 @@ test("public views reference existing image assets", () => {
   );
 });
 
-test("public download PDF exists", () => {
-  const pdfPath = path.join(
-    publicDir,
-    "download",
-    "Giuseppe_Mancini_AI_Solution_Architect_2026.pdf",
-  );
-  assert.ok(
-    fs.existsSync(pdfPath),
-    "Expected downloadable PDF to exist in public/download",
-  );
+test("Italian and German public guide PDFs exist", () => {
+  for (const fileName of [
+    "promontolio-guida-olio-evo-gargano-it.pdf",
+    "promontolio-olivenoel-guide-gargano-de.pdf",
+  ]) {
+    const pdfPath = path.join(publicDir, "download", fileName);
+    assert.ok(fs.existsSync(pdfPath), `Expected ${fileName} in public/download`);
+  }
 });

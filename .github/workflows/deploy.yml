@@ -65,6 +65,13 @@ jobs:
       - name: Run test suite
         run: npm test
 
+      - name: Apply production database migrations (Supabase)
+        if: github.ref == 'refs/heads/main'
+        env:
+          DATABASE_URL: ${{ secrets.SUPABASE_DIRECT_URL }}
+          DIRECT_URL: ${{ secrets.SUPABASE_DIRECT_URL }}
+        run: npx prisma migrate deploy
+
       - name: Authenticate to Google Cloud
         uses: google-github-actions/auth@v2
         with:
@@ -94,6 +101,8 @@ jobs:
           env_vars: |
             NODE_ENV=production
             APP_URL=${{ vars.APP_URL }}
+            GA_MEASUREMENT_ID=${{ vars.GA_MEASUREMENT_ID || 'G-P9DMGH46TB' }}
+            STRIPE_ALLOWED_SHIPPING_COUNTRIES=${{ vars.STRIPE_ALLOWED_SHIPPING_COUNTRIES || 'DE' }}
             SMTP_HOST=${{ vars.SMTP_HOST }}
             SMTP_PORT=${{ vars.SMTP_PORT }}
             SMTP_SECURE=${{ vars.SMTP_SECURE }}
@@ -101,5 +110,6 @@ jobs:
             DATABASE_URL=promontolio-database-url:latest
             SESSION_SECRET=promontolio-session-secret:latest
             STRIPE_SECRET_KEY=promontolio-stripe-secret-key:latest
+            STRIPE_WEBHOOK_SECRET=promontolio-stripe-webhook-secret:latest
             EMAIL_USER=promontolio-email-user:latest
             EMAIL_PASS=promontolio-email-pass:latest

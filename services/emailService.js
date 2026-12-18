@@ -23,16 +23,18 @@ const EMAIL_TEXTS = {
     leadText: "Lead confermato",
     sourceLabel: "Origine",
     localeLabel: "Lingua",
+    downloadTime: "Ora (UTC)",
     guideTitle: "Un regalo dal Gargano 🌿",
     guideThanks: "Grazie per il tuo interesse per Promontolio.",
     guideDescription:
-      "Come promesso, trovi <strong>in allegato a questa email</strong> la guida esclusiva sull'oro liquido della Puglia. Puoi leggerla offline quando vuoi.",
+      "Come promesso, puoi scaricare la guida esclusiva sull'oro liquido della Puglia usando il pulsante qui sotto.",
+    guideDownload: "Scarica la guida PDF",
     guideDetails:
       "Scopri i segreti della raccolta nel Gargano e le ricette della nostra tradizione.",
     guideMore: "Vuoi saperne di più sul nostro progetto?",
     guideButton: "La nostra filosofia",
     guideReason:
-      "Ricevi questa email perché hai richiesto la guida su promontolio.it.",
+      "Ricevi questa email perché hai richiesto la guida su promontolio.com.",
     unsubscribe: "Revoca il consenso",
     website: "Sito web",
     contactSubject: "Nuovo messaggio da",
@@ -40,7 +42,16 @@ const EMAIL_TEXTS = {
     contactName: "Nome",
     contactEmail: "Email",
     contactMessage: "Messaggio",
-    contactFooter: "Inviato dal modulo contatti di promontolio.it",
+    contactFooter: "Inviato dal modulo contatti di promontolio.com",
+    orderSubject: "Conferma ordine Promontolio",
+    orderTitle: "Grazie per il tuo ordine",
+    orderReference: "Numero ordine",
+    orderItems: "Articoli",
+    orderShipping: "Spedizione",
+    orderAddress: "Indirizzo di consegna",
+    orderTotal: "Totale pagato",
+    orderInternalSubject: "Nuovo ordine Promontolio",
+    orderCustomer: "Cliente",
   },
   de: {
     guideBrand: "Bio-Olivenöl aus dem Gargano",
@@ -53,16 +64,18 @@ const EMAIL_TEXTS = {
     leadText: "Bestätigter Lead",
     sourceLabel: "Quelle",
     localeLabel: "Sprache",
+    downloadTime: "Zeitpunkt (UTC)",
     guideTitle: "Ein Geschenk aus dem Gargano 🌿",
     guideThanks: "Vielen Dank für Ihr Interesse an Promontolio.",
     guideDescription:
-      "Wie versprochen, finden Sie <strong>im Anhang dieser E-Mail</strong> Ihren exklusiven Guide über das flüssige Gold Apuliens. Sie können ihn jederzeit offline lesen.",
+      "Wie versprochen, können Sie Ihren exklusiven Guide über das flüssige Gold Apuliens über die Schaltfläche unten herunterladen.",
+    guideDownload: "PDF-Guide herunterladen",
     guideDetails:
       "Entdecken Sie die Erntegeheimnisse des Gargano sowie köstliche Rezepte unserer Tradition.",
     guideMore: "Möchten Sie mehr über unser Projekt erfahren?",
     guideButton: "Unsere Philosophie",
     guideReason:
-      "Sie erhalten diese E-Mail, weil Sie den Guide auf promontolio.it angefordert haben.",
+      "Sie erhalten diese E-Mail, weil Sie den Guide auf promontolio.com angefordert haben.",
     unsubscribe: "Einwilligung widerrufen",
     website: "Website",
     contactSubject: "Neue Nachricht von",
@@ -70,7 +83,16 @@ const EMAIL_TEXTS = {
     contactName: "Name",
     contactEmail: "E-Mail",
     contactMessage: "Nachricht",
-    contactFooter: "Gesendet über das Kontaktformular von promontolio.it",
+    contactFooter: "Gesendet über das Kontaktformular von promontolio.com",
+    orderSubject: "Ihre Promontolio-Bestellung",
+    orderTitle: "Vielen Dank für Ihre Bestellung",
+    orderReference: "Bestellnummer",
+    orderItems: "Artikel",
+    orderShipping: "Versand",
+    orderAddress: "Lieferadresse",
+    orderTotal: "Gezahlter Gesamtbetrag",
+    orderInternalSubject: "Neue Promontolio-Bestellung",
+    orderCustomer: "Kunde",
   },
 };
 
@@ -136,14 +158,37 @@ const sendLeadNotification = async (email, source, locale = "de") => {
   });
 };
 
+const sendGuideDownloadNotification = async (fileName, locale = "de") => {
+  assertEmailConfiguration();
+  const texts = getEmailTexts(locale);
+  return transporter.sendMail({
+    from: `"Promontolio Website" <${process.env.EMAIL_USER}>`,
+    to: process.env.EMAIL_USER,
+    subject:
+      getEmailLocale(locale) === "it"
+        ? "Download della guida Promontolio"
+        : "Promontolio-Guide heruntergeladen",
+    text: `${texts.guideDownload}: ${fileName}\n${texts.localeLabel}: ${getEmailLocale(locale)}\n${texts.downloadTime}: ${new Date().toISOString()}`,
+  });
+};
+
 /**
  * Invia la Guida PDF all'utente (Lead Magnet)
  * Utilizza il tuo template originale
  */
-const sendWelcomePDF = async (userEmail, pdfPath, locale = "de", unsubscribeUrl) => {
+const sendWelcomePDF = async (
+  userEmail,
+  pdfPath,
+  locale = "de",
+  unsubscribeUrl,
+  downloadUrl,
+) => {
   assertEmailConfiguration();
   if (!fs.existsSync(pdfPath)) {
     throw new Error(`Guide PDF not found: ${pdfPath}`);
+  }
+  if (!downloadUrl) {
+    throw new Error("Guide download URL is required.");
   }
 
   const texts = getEmailTexts(locale);
@@ -181,6 +226,10 @@ const sendWelcomePDF = async (userEmail, pdfPath, locale = "de", unsubscribeUrl)
                         ${texts.guideThanks}
                         <br><br>
                         ${texts.guideDescription}
+                        <br><br>
+                        <a href="${escapeHtml(downloadUrl)}" style="background-color: #4a5d23; color: #ffffff; padding: 15px 30px; text-decoration: none; border-radius: 5px; font-weight: bold; display: inline-block;">
+                          ${texts.guideDownload}
+                        </a>
                         <br><br>
                         ${texts.guideDetails}
                       </td>
@@ -239,13 +288,8 @@ const sendWelcomePDF = async (userEmail, pdfPath, locale = "de", unsubscribeUrl)
       getEmailLocale(locale) === "it"
         ? "La tua guida PDF: scopri l'oro del Gargano 🌿"
         : "Ihr PDF-Guide: Entdecken Sie das Gold des Gargano 🌿",
+    text: `${texts.guideThanks}\n\n${texts.guideDescription}\n\n${texts.guideDownload}: ${downloadUrl}`,
     html: htmlContent,
-    attachments: [
-      {
-        filename: "Promontolio_Guide_2026.pdf",
-        path: pdfPath,
-      },
-    ],
   };
 
   return transporter.sendMail(mailOptions);
@@ -282,10 +326,106 @@ const sendContactMessage = async (name, email, message, locale = "de") => {
   return transporter.sendMail(mailOptions);
 };
 
+function formatOrderAmount(amount, currency, locale) {
+  return new Intl.NumberFormat(locale === "it" ? "it-IT" : "de-DE", {
+    style: "currency",
+    currency: currency.toUpperCase(),
+  }).format(amount / 100);
+}
+
+function buildOrderEmailContent(order, internal = false) {
+  const locale = getEmailLocale(order.locale);
+  const texts = getEmailTexts(locale);
+  const orderReference = sanitizeHeader(order.id);
+  const items = (order.items || []).map((item) => ({
+    name: String(item.productName),
+    quantity: item.quantity,
+    total: formatOrderAmount(item.lineTotal, order.currency, locale),
+  }));
+  const address = [
+    order.shippingName,
+    order.shippingLine1,
+    order.shippingLine2,
+    [order.shippingPostalCode, order.shippingCity].filter(Boolean).join(" "),
+    order.shippingState,
+    order.shippingCountry,
+  ]
+    .filter(Boolean)
+    .join(", ");
+  const amount = (value) => formatOrderAmount(value, order.currency, locale);
+  const itemText = items
+    .map((item) => `${item.quantity} x ${item.name} — ${item.total}`)
+    .join("\n");
+  const customerText = internal
+    ? `\n${texts.orderCustomer}: ${order.customerName || ""} <${order.customerEmail || ""}>`
+    : "";
+  const itemHtml = items
+    .map(
+      (item) =>
+        `<li>${item.quantity} x ${escapeHtml(item.name)} — ${escapeHtml(item.total)}</li>`,
+    )
+    .join("");
+  const customerHtml = internal
+    ? `<p><strong>${texts.orderCustomer}:</strong> ${escapeHtml(order.customerName || "")} &lt;${escapeHtml(order.customerEmail || "")}&gt;</p>`
+    : "";
+
+  return {
+    subject: `${internal ? texts.orderInternalSubject : texts.orderSubject} #${orderReference}`,
+    text: [
+      texts.orderTitle,
+      `${texts.orderReference}: ${orderReference}`,
+      `${texts.orderItems}:\n${itemText}`,
+      `${texts.orderShipping}: ${amount(order.shippingAmount)}`,
+      `${texts.orderAddress}: ${address}`,
+      `${texts.orderTotal}: ${amount(order.totalAmount)}`,
+      customerText,
+    ]
+      .filter(Boolean)
+      .join("\n\n"),
+    html: `
+      <h2>${texts.orderTitle}</h2>
+      <p><strong>${texts.orderReference}:</strong> ${escapeHtml(orderReference)}</p>
+      ${customerHtml}
+      <h3>${texts.orderItems}</h3>
+      <ul>${itemHtml}</ul>
+      <p><strong>${texts.orderShipping}:</strong> ${escapeHtml(amount(order.shippingAmount))}</p>
+      <p><strong>${texts.orderAddress}:</strong> ${escapeHtml(address)}</p>
+      <p><strong>${texts.orderTotal}:</strong> ${escapeHtml(amount(order.totalAmount))}</p>
+    `,
+  };
+}
+
+const sendOrderConfirmation = async (order) => {
+  assertEmailConfiguration();
+  if (!order.customerEmail) {
+    throw new Error("Order has no customer email address.");
+  }
+  const content = buildOrderEmailContent(order);
+  return transporter.sendMail({
+    from: `"Promontolio" <${process.env.EMAIL_USER}>`,
+    to: order.customerEmail,
+    ...content,
+  });
+};
+
+const sendOrderNotification = async (order) => {
+  assertEmailConfiguration();
+  const content = buildOrderEmailContent(order, true);
+  return transporter.sendMail({
+    from: `"Promontolio Website" <${process.env.EMAIL_USER}>`,
+    to: process.env.EMAIL_USER,
+    ...content,
+  });
+};
+
 module.exports = {
   sendWelcomePDF,
   sendLeadConfirmation,
   sendLeadNotification,
+  sendGuideDownloadNotification,
   sendContactMessage,
+  sendOrderConfirmation,
+  sendOrderNotification,
+  buildOrderEmailContent,
   escapeHtml,
 };

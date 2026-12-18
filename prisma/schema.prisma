@@ -47,6 +47,30 @@ enum ContactMessageStatus {
   FAILED
 }
 
+enum OrderStatus {
+  PENDING_PAYMENT
+  PAID
+  PAYMENT_FAILED
+  EXPIRED
+  CHECKOUT_FAILED
+  PARTIALLY_REFUNDED
+  REFUNDED
+}
+
+enum FulfillmentStatus {
+  UNFULFILLED
+  PROCESSING
+  SHIPPED
+  DELIVERED
+}
+
+enum OrderEmailStatus {
+  PENDING
+  SENDING
+  SENT
+  FAILED
+}
+
 enum MediaCategory {
   IMAGE
   DOCUMENT
@@ -196,4 +220,66 @@ model Setting {
   key       String   @id
   value     Json     // Questo campo ospiterà tutto l'oggetto settings (site, content, uploads, etc.)
   updatedAt DateTime @updatedAt
+}
+
+model Order {
+  id                     String      @id @default(cuid())
+  stripeCheckoutSessionId String?     @unique
+  stripePaymentIntentId   String?     @unique
+  status                 OrderStatus @default(PENDING_PAYMENT)
+  fulfillmentStatus     FulfillmentStatus @default(UNFULFILLED)
+  currency               String      @default("eur") @db.VarChar(3)
+  subtotalAmount         Int
+  shippingAmount        Int
+  totalAmount            Int
+  refundedAmount         Int         @default(0)
+  customerEmail          String?     @db.VarChar(254)
+  customerName           String?     @db.VarChar(200)
+  shippingName           String?     @db.VarChar(200)
+  shippingLine1          String?     @db.VarChar(255)
+  shippingLine2          String?     @db.VarChar(255)
+  shippingCity           String?     @db.VarChar(120)
+  shippingPostalCode     String?     @db.VarChar(20)
+  shippingState          String?     @db.VarChar(120)
+  shippingCountry        String?     @db.VarChar(2)
+  trackingNumber         String?     @db.VarChar(100)
+  trackingUrl            String?     @db.VarChar(2048)
+  invoiceReference       String?     @db.VarChar(100)
+  invoiceIssuedAt        DateTime?
+  invoiceSentAt          DateTime?
+  customerEmailStatus    OrderEmailStatus @default(PENDING)
+  customerEmailAttemptedAt DateTime?
+  customerEmailSentAt    DateTime?
+  customerEmailError     String?     @db.VarChar(500)
+  internalEmailStatus    OrderEmailStatus @default(PENDING)
+  internalEmailAttemptedAt DateTime?
+  internalEmailSentAt    DateTime?
+  internalEmailError     String?     @db.VarChar(500)
+  locale                 String      @default("de") @db.VarChar(5)
+  items                  OrderItem[]
+  createdAt              DateTime    @default(now())
+  updatedAt              DateTime    @updatedAt
+
+  @@index([status, createdAt])
+  @@index([fulfillmentStatus, createdAt])
+}
+
+model OrderItem {
+  id          String   @id @default(cuid())
+  orderId     String
+  productId   String   @db.VarChar(80)
+  productName String   @db.VarChar(255)
+  unitAmount  Int
+  quantity    Int
+  lineTotal   Int
+  order       Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  createdAt   DateTime @default(now())
+
+  @@index([orderId])
+}
+
+model StripeWebhookEvent {
+  id          String   @id @db.VarChar(255)
+  type        String   @db.VarChar(100)
+  processedAt DateTime @default(now())
 }

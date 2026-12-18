@@ -18,16 +18,17 @@ document.addEventListener("DOMContentLoaded", () => {
     total: "Gesamtsumme:",
     checkout: "Zur Kasse",
     shippingPrefix: "Inkl. MwSt. zzgl.",
-    shippingLink: "Versandkosten",
+    shippingLink: "Versandkosten: 5,90 €",
+    termsLink: "AGB",
+    withdrawalLink: "Widerrufsbelehrung",
     remove: "Entfernen",
-    freeShippingTitle: "Gratis-Versand aktiviert!",
-    freeShippingText: "Ihr Vorratspack ist auf dem Weg nach Frankfurt.",
-    tipShipping: "Tipp: Mit dem 12er Paket sparen Sie die Versandkosten!",
+    shippingNotice: "Versandkosten: 5,90 € pro Bestellung.",
     loading: "Wird geladen...",
     checkoutError: "Es gab einen Fehler. Bitte versuchen Sie es später erneut.",
     bundle6Name: "Bio-Olivenöl (6er Paket)",
     bundle12Name: "Bio-Olivenöl (12er Paket)",
   };
+  const SHIPPING_COST = 5.9;
 
   let cartI18n = defaultCartI18n;
   if (cartI18nElement && cartI18nElement.textContent) {
@@ -110,8 +111,6 @@ document.addEventListener("DOMContentLoaded", () => {
     if (checkoutBtn) checkoutBtn.disabled = false;
 
     let subtotal = 0;
-    const isTwelvePack = cart.some((item) => item.id === "oil-bundle-12");
-
     // 2. Generazione HTML prodotti
     container.innerHTML = cart
       .map((item) => {
@@ -128,29 +127,19 @@ document.addEventListener("DOMContentLoaded", () => {
       })
       .join("");
 
-    // 3. Logica Semplificata Spedizione (Focus sulla conversione)
-    let shippingNoticeHtml = "";
-    if (isTwelvePack) {
-      shippingNoticeHtml = `
-        <div class="shipping-notice free">
-          <strong>${cartI18n.freeShippingTitle}</strong> 🚀<br>
-          <small>${cartI18n.freeShippingText}</small>
-        </div>
-      `;
-    } else {
-      shippingNoticeHtml = `
-        <div class="shipping-notice">
-          ${cartI18n.tipShipping}
-        </div>
-      `;
-    }
+    const shippingNoticeHtml = `
+      <div class="shipping-notice">
+        ${cartI18n.shippingNotice}
+      </div>
+    `;
     if (checkoutBtn) {
       checkoutBtn.disabled = false;
       checkoutBtn.innerText = cartI18n.checkout; // Resetta il testo se era rimasto su loading
     }
 
     container.innerHTML += shippingNoticeHtml;
-    totalElement.innerText = `${subtotal.toFixed(2).replace(".", ",")} €`;
+    const total = subtotal + SHIPPING_COST;
+    totalElement.innerText = `${total.toFixed(2).replace(".", ",")} €`;
 
     // 4. Listener per rimozione
     container.querySelectorAll(".remove-item").forEach((btn) => {

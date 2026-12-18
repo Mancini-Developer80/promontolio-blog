@@ -13,7 +13,8 @@ const compression = require("compression");
 const cors = require("cors");
 
 const ensureAuth = require("./middleware/ensureAuth");
-const { generalLimiter } = require("./middleware/rateLimiter");
+const publicController = require("./controllers/publicController");
+const { downloadLimiter, generalLimiter } = require("./middleware/rateLimiter");
 const {
   DEFAULT_LOCALE,
   LOCALE_COOKIE_NAME,
@@ -24,12 +25,23 @@ const {
   parseCookies,
   resolveRouteKey,
 } = require("./config/i18n");
+const {
+  getAllowedShippingCountries,
+  getShippingCountryNotice,
+} = require("./config/shipping");
+const allowedShippingCountries = getAllowedShippingCountries();
 
 // Passport config (Abbiamo già aggiornato questo file per usare Prisma!)
 require("./config/passport");
 
 const app = express();
-app.set("trust proxy", true);
+app.set("trust proxy", process.env.NODE_ENV === "production" ? 1 : false);
+
+app.use(
+  "/stripe",
+  express.raw({ type: "application/json" }),
+  require("./routes/stripeWebhook"),
+);
 
 // --- MIDDLEWARES DI SICUREZZA & PERFORMANCE ---
 app.use(generalLimiter);
@@ -43,6 +55,7 @@ app.use(
           "'unsafe-inline'",
           "https://cdn.quilljs.com",
           "https://cdn.jsdelivr.net",
+          "https://www.googletagmanager.com",
         ],
         styleSrc: [
           "'self'",
@@ -53,7 +66,11 @@ app.use(
         ],
         fontSrc: ["'self'", "https:", "data:", "https://fonts.gstatic.com"],
         imgSrc: ["'self'", "data:", "https:", "blob:"], // Aggiunto blob: per anteprime immagini
-        connectSrc: ["'self'"],
+        connectSrc: [
+          "'self'",
+          "https://www.google-analytics.com",
+          "https://region1.google-analytics.com",
+        ],
       },
     },
   }),
@@ -63,6 +80,9 @@ app.use(morgan("dev"));
 app.use(cors());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+app.get("/download/:fileName", downloadLimiter, (req, res, next) =>
+  publicController.downloadGuide(req, res, next),
+);
 app.use(express.static(path.join(__dirname, "public")));
 
 // --- VIEW ENGINE ---
@@ -126,6 +146,10 @@ app.use((req, res, next) => {
   res.locals.path = cleanPath;
   res.locals.currentRoute = cleanPath; // Per compatibilità legacy
   res.locals.locale = locale;
+  res.locals.shippingCountryNotice = getShippingCountryNotice(
+    locale,
+    allowedShippingCountries,
+  );
   res.locals.defaultLocale = DEFAULT_LOCALE;
   res.locals.supportedLocales = SUPPORTED_LOCALES;
   res.locals.languageUrls = SUPPORTED_LOCALES.reduce((acc, currentLocale) => {
@@ -142,6 +166,7 @@ app.use((req, res, next) => {
   res.locals.title = page.title;
   res.locals.metaDescription = page.metaDescription;
   res.locals.metaKeywords = page.metaKeywords;
+  res.locals.googleAnalyticsId = process.env.GA_MEASUREMENT_ID || "";
   res.locals.pageCopy = page.content || {};
   res.locals.user = req.user || null;
   res.locals.success_msg = req.flash("success");
@@ -160,6 +185,7 @@ app.use("/admin/users", ensureAuth, require("./routes/admin/user"));
 app.use("/admin/settings", ensureAuth, require("./routes/admin/settings"));
 app.use("/admin/media", ensureAuth, require("./routes/admin/media"));
 app.use("/admin/dashboard", ensureAuth, require("./routes/admin/dashboard"));
+app.use("/admin/orders", ensureAuth, require("./routes/admin/orders"));
 
 // Error handling 404
 app.use((req, res) => {

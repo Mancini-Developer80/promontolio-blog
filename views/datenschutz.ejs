@@ -10,17 +10,31 @@
 
     <main class="container legal-page">
       <h1><%= copy.title || 'Datenschutzerklärung' %></h1>
+      
+      <% if (copy.lastUpdated) { %>
+        <p class="legal-updated"><small><%= copy.lastUpdated %></small></p>
+      <% } %>
 
       <% sections.forEach(function(section) { %>
       <section>
         <h2><%= section.title %></h2>
+
         <% (section.subsections || []).forEach(function(subsection) { %>
         <h3><%= subsection.title %></h3>
         <p><%= subsection.text %></p>
         <% }); %>
+
         <% (section.paragraphs || []).forEach(function(paragraph) { %>
         <p><%= paragraph %></p>
         <% }); %>
+
+        <% if (section.list && section.list.length) { %>
+        <ul>
+          <% section.list.forEach(function(item) { %>
+          <li><%= item %></li>
+          <% }); %>
+        </ul>
+        <% } %>
       </section>
       <% }); %>
     </main>

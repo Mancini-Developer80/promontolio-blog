@@ -10,15 +10,66 @@ function requireSameOrigin(req, res, next) {
     return next();
   }
 
+  const isLoopback = (hostname) =>
+    ["localhost", "127.0.0.1", "::1"].includes(
+      hostname.replace(/^\[|\]$/g, "").toLowerCase(),
+    );
+  let requestOrigin = "invalid";
+  let submittedOrigin = "invalid";
   try {
-    const requestOrigin = `${req.protocol}://${req.get("host")}`;
-    if (new URL(origin).origin !== requestOrigin) {
+    const requestUrl = new URL(`${req.protocol}://${req.get("host")}`);
+    const submittedUrl = origin === "null" ? null : new URL(origin);
+    requestOrigin = requestUrl.origin;
+    submittedOrigin = submittedUrl?.origin || "null";
+    if (
+      req.get("sec-fetch-site") === "same-origin" &&
+      isLoopback(requestUrl.hostname) &&
+      (origin === "null" ||
+        (submittedUrl && isLoopback(submittedUrl.hostname)))
+    ) {
+      return next();
+    }
+    if (!submittedUrl) {
+      console.warn(
+        "Intestazione Origin non valida:",
+        JSON.stringify({ origin: submittedOrigin, requestOrigin }),
+      );
+      return res.status(403).json({
+        success: false,
+        message: "Richiesta non autorizzata.",
+      });
+    }
+    const matchesRequestOrigin = submittedOrigin === requestOrigin;
+    const matchesLocalOrigin =
+      !matchesRequestOrigin &&
+      submittedUrl.port === requestUrl.port &&
+      isLoopback(submittedUrl.hostname) &&
+      isLoopback(requestUrl.hostname);
+    const configuredUrl = process.env.APP_URL?.trim();
+    const matchesConfiguredOrigin =
+      configuredUrl &&
+      !matchesRequestOrigin &&
+      !matchesLocalOrigin &&
+      submittedOrigin === new URL(configuredUrl).origin;
+    if (
+      !matchesRequestOrigin &&
+      !matchesConfiguredOrigin &&
+      !matchesLocalOrigin
+    ) {
+      console.warn(
+        "Richiesta same-origin rifiutata:",
+        JSON.stringify({ origin: submittedOrigin, requestOrigin }),
+      );
       return res.status(403).json({
         success: false,
         message: "Richiesta non autorizzata.",
       });
     }
   } catch (error) {
+    console.warn(
+      "Intestazione Origin non valida:",
+      JSON.stringify({ origin: submittedOrigin, requestOrigin }),
+    );
     return res.status(403).json({
       success: false,
       message: "Richiesta non autorizzata.",
@@ -37,6 +88,8 @@ const {
   getImpressum,
   getDatenschutz,
   getGuideLanding,
+  getAgb,
+  getWiderruf,
   postSubscribe,
   handleContactForm,
   createCheckoutSession, // Aggiunta
@@ -51,17 +104,14 @@ router.get("/product", getProduct);
 router.get("/contact", getContact);
 router.get("/impressum", getImpressum);
 router.get("/datenschutz", getDatenschutz);
+router.get("/agb", getAgb);
+router.get("/widerruf", getWiderruf);
 
 // --- FORMS & NEWSLETTER ---
 router.post("/subscribe", requireSameOrigin, apiLimiter, postSubscribe);
 router.get("/subscribe/confirm/:token", publicController.confirmSubscription);
 router.get("/subscribe/unsubscribe/:token", publicController.unsubscribe);
-router.post(
-  "/contact",
-  requireSameOrigin,
-  contactLimiter,
-  handleContactForm,
-);
+router.post("/contact", requireSameOrigin, contactLimiter, handleContactForm);
 
 // --- STRIPE CHECKOUT ---
 // Questa è la rotta chiamata dal fetch nel tuo cart.js
