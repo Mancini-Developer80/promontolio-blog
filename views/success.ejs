@@ -3,7 +3,7 @@
   <head>
     <%- include('partials/general/head') %>
   </head>
-  <body class="<%= bodyClass %>">
+  <body class="<%= typeof bodyClass !== 'undefined' ? bodyClass : '' %>">
     <% const copy = pageCopy || {}; %>
     <%- include('partials/general/navbar') %>
 
